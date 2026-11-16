@@ -1,58 +1,130 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gaiden ERP
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem ERP perusahaan berbasis Laravel 13 dan FilamentPHP 5. Modul, tata letak,
+fitur utama, dan pola tulisannya meniru Aureus ERP (github.com/aureuserp/aureuserp,
+lisensi MIT), tetapi repo ini dibangun dari nol dan bukan fork. Repo ini privat
+dan dipakai sebagai sistem pusat bisnis Yudhis.
 
-## About Laravel
+## Apa itu Gaiden ERP
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Gaiden ERP adalah aplikasi web untuk mengelola seluruh operasional perusahaan
+dalam satu tempat: karyawan dan gaji, stok dan gudang, penjualan dan pembelian,
+keuangan dan akuntansi, pelanggan, sampai laporan. Perusahaan kecil sampai
+menengah bisa memakainya tanpa membeli lisensi ERP mahal. Semua modul tinggal
+di satu panel admin yang sama, jadi data tidak tercecer di banyak aplikasi.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Cara kerja bisnisnya
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Perusahaan mencatat setiap kejadian bisnis sebagai dokumen di ERP. Barang masuk
+dicatat lewat pembelian, barang keluar dicatat lewat penjualan, stok di gudang
+berkurang dan bertambah mengikuti dokumen itu. Gaji dihitung dari data absensi
+dan cuti karyawan. Uang masuk dan keluar dicatat di kas dan bank, lalu jurnal
+akuntansi terbentuk dari dokumen penjualan, pembelian, dan pembayaran. Laporan
+laba rugi, neraca, dan arus kas dibaca langsung dari jurnal tersebut. Alurnya
+selalu sama: catat dokumen, periksa persetujuan, simpan, lalu laporan mengikuti
+otomatis.
 
-## Learning Laravel
+## Cara kerja websitenya
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Aplikasi ini adalah panel admin Filament di alamat `/admin`. Pengguna masuk
+dengan email dan kata sandi, lalu memilih modul dari menu samping. Setiap modul
+berisi daftar data (tabel), formulir tambah dan ubah, serta halaman detail.
+Peran dan izin mengatur modul apa saja yang boleh dibuka tiap pengguna. API di
+`/api/v1` dipakai website lain (toko online, POS, website company) untuk membaca
+dan mengirim data ke ERP. Selama masa pengerjaan, semua dijalankan lokal dan
+tidak di-hosting. Penyambungan beneran dilakukan di tahap hosting akhir.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Modul
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 
-## Agentic Development
+| Kelompok | Modul | Keterangan |
+| --- | --- | --- |
+| Inti | Analitik, Keamanan, Pengaturan | Dasbor, peran dan izin, pengaturan sistem |
+| Keuangan | Akuntansi, Faktur, Pembayaran | Jurnal, buku besar, neraca, laba rugi, arus kas |
+| Operasional | Produk, Inventaris, Pembelian, Penjualan, Manufaktur, POS | Stok multi gudang, PO, SO, BOM, kasir |
+| SDM | Karyawan, Rekrutmen, Cuti, Absensi | Data karyawan, jabatan, cuti, payroll |
+| Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
+| Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Status pengerjaan: Hari 1 dari 14. Fondasi dan modul Master Data (cabang,
+gudang, satuan, kategori produk, produk, kontak) dikerjakan dulu. Modul lain
+menyusul sesuai urutan rencana di bawah.
+
+Rencana 14 hari: hari 1 sampai 3 fondasi dan master data, hari 4 sampai 6
+penjualan dan pembelian, hari 7 sampai 9 inventaris dan akuntansi, hari 10
+sampai 11 HR dan payroll, hari 12 CRM dan laporan, hari 13 API dan integrasi,
+hari 14 audit menyeluruh dan README final.
+
+## Persyaratan
+
+- PHP 8.3 atau lebih baru, ekstensi: mbstring, curl, sqlite3 (dev), xml, zip, intl
+- Composer 2.0 atau lebih baru
+- Node.js 18 atau lebih baru dan NPM (untuk aset Tailwind)
+- Database: SQLite untuk pengembangan lokal, MySQL 8.0+, MariaDB 10.6+, atau
+  PostgreSQL 16+ untuk produksi
+- Web server Apache 2.4+ atau Nginx 1.18+ untuk produksi
+
+## Instalasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/bintangyudhis/gaiden-erp.git
+cd gaiden-erp
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atur database di `.env`. Bawaan memakai SQLite, jadi cukup pastikan berkas
+`database/database.sqlite` ada. Untuk MySQL atau PostgreSQL, isi `DB_CONNECTION`,
+`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
 
-## Contributing
+```bash
+php artisan migrate --seed
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buka `http://localhost:8000/admin` dan masuk dengan akun admin dari seeder.
+Akun demo seeder memakai kata sandi `password` dan wajib diganti setelah
+instalasi pertama.
 
-## Code of Conduct
+## Cara menghubungkan ke website lain
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+ERP adalah sistem pusat. Website lain terhubung lewat API memakai URL API dan
+token. Agar terhubung, ERP dan website yang terhubung keduanya harus online.
 
-## Security Vulnerabilities
+1. Buat token API untuk website tersebut dari panel admin (menu Pengaturan,
+   bagian API) setelah modul API selesai.
+2. Di website lain, simpan URL dasar API (contoh: `https://erp.domainmu.id/api/v1`)
+   dan tokennya sebagai environment variable, jangan ditulis di kode.
+3. Kirim request dengan header `Authorization: Bearer <token>` dan
+   `Accept: application/json`.
+4. Endpoint baca data master: `GET /api/v1/produk` dan `GET /api/v1/kontak`.
+   Endpoint tulis data menyusul bersama modul terkait.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Selama pengerjaan, integrasi dibangun dan diuji lokal dengan `php artisan serve`
+dan token percobaan. Penyambungan ke website yang sudah online dilakukan di
+tahap hosting akhir.
 
-## License
+## Dependensi dan versi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Dependensi | Versi |
+| --- | --- |
+| PHP | 8.3.6 |
+| Laravel Framework | 13.42 |
+| FilamentPHP | 5.11 |
+| Livewire | 4.x |
+| TailwindCSS | 4.x |
+| Laravel Tinker | 2.x (dev) |
+| PHPUnit | 11.x (dev) |
+
+## Keamanan
+
+Jangan pernah commit berkas `.env` atau token apa pun. Kata sandi demo seeder
+hanya untuk pengembangan lokal. Laporkan kerentanan keamanan lewat issue privat
+di repo ini, jangan dibuka sebagai issue publik.
+
+## Lisensi
+
+Kode aplikasi ini milik pribadi dan tidak dilisensikan untuk publik. Referensi
+desain dan modul mengikuti Aureus ERP yang berlisensi MIT.
