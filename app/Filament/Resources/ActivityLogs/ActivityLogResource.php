@@ -54,6 +54,11 @@ class ActivityLogResource extends Resource
         return false;
     }
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->can('lihat log aktivitas') ?? false;
+    }
+
     public static function canEdit(Model $record): bool
     {
         return false;

@@ -27,6 +27,11 @@ class CompanySettings extends Page
 
     public ?array $data = [];
 
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can('kelola pengaturan') ?? false;
+    }
+
     public function mount(): void
     {
         $this->form->fill([
