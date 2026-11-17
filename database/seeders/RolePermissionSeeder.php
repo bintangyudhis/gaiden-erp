@@ -1,0 +1,61 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class RolePermissionSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $permissions = [
+            'lihat data master',
+            'buat data master',
+            'ubah data master',
+            'hapus data master',
+            'lihat pengguna',
+            'kelola pengguna',
+            'kelola peran',
+            'kelola pengaturan',
+            'lihat log aktivitas',
+        ];
+
+        foreach ($permissions as $name) {
+            Permission::firstOrCreate(['name' => $name, 'guard_name' => 'web']);
+        }
+
+        $roles = [
+            'Super Admin' => $permissions,
+            'Admin' => $permissions,
+            'Manajer' => [
+                'lihat data master',
+                'buat data master',
+                'ubah data master',
+                'lihat pengguna',
+                'lihat log aktivitas',
+            ],
+            'Staf' => [
+                'lihat data master',
+                'buat data master',
+                'ubah data master',
+            ],
+            'Kasir' => [
+                'lihat data master',
+            ],
+        ];
+
+        foreach ($roles as $name => $rolePermissions) {
+            Role::firstOrCreate(['name' => $name, 'guard_name' => 'web'])
+                ->syncPermissions($rolePermissions);
+        }
+
+        $admin = User::where('email', 'admin@gaiden.local')->first();
+
+        if ($admin) {
+            $admin->assignRole('Super Admin');
+        }
+    }
+}
