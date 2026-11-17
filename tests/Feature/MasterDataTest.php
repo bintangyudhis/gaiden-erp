@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Unit;
 use App\Models\Warehouse;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -68,7 +69,7 @@ class MasterDataTest extends TestCase
     {
         Branch::create(['code' => 'CBG-001', 'name' => 'Kantor Pusat', 'is_active' => true]);
 
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
 
         Branch::create(['code' => 'CBG-001', 'name' => 'Cabang Lain', 'is_active' => true]);
     }
