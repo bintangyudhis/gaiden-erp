@@ -47,16 +47,34 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 1 dari 14. Fondasi dan modul Master Data (cabang,
-gudang, satuan, kategori produk, produk, kontak) dikerjakan dulu. Modul lain
-menyusul sesuai urutan rencana di bawah.
+Status pengerjaan: Hari 2 dari 14. Fondasi dan modul Master Data (cabang,
+gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
+2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
+Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
+yang mencatat setiap pembuatan, perubahan, dan penghapusan data master. Modul
+lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 3 fondasi dan master data, hari 4 sampai 6
 penjualan dan pembelian, hari 7 sampai 9 inventaris dan akuntansi, hari 10
 sampai 11 HR dan payroll, hari 12 CRM dan laporan, hari 13 API dan integrasi,
 hari 14 audit menyeluruh dan README final.
 
-## Persyaratan
+## Pengguna, peran, dan log aktivitas
+
+Setiap pengguna masuk dengan email dan kata sandi, lalu hanya membuka menu yang
+diizinkan perannya. Peran bawaan: Super Admin (lolos semua pemeriksaan izin), Admin (memegang
+semua izin yang ada), Manajer (lihat dan ubah data master, lihat pengguna dan
+log), Staf (lihat, buat, dan ubah data master), Kasir (hanya lihat data
+master). Peran dan izin bisa diubah dari menu Pengguna dan Peran di panel
+admin.
+
+Pengaturan perusahaan (nama, alamat, telepon, email, NPWP, mata uang, tarif
+PPN) diisi dari menu Pengaturan, bagian Pengaturan Perusahaan. Tarif PPN bawaan
+adalah 11 persen dan dipakai modul penjualan dan pembelian nanti.
+
+Setiap pembuatan, perubahan, dan penghapusan data master tercatat di Log
+Aktivitas (menu Keamanan) beserta pengguna, waktu, dan nilai lama serta baru
+untuk perubahan. Log tidak bisa diubah atau dihapus dari panel.
 
 - PHP 8.3 atau lebih baru, ekstensi: mbstring, curl, sqlite3 (dev), xml, zip, intl
 - Composer 2.0 atau lebih baru
