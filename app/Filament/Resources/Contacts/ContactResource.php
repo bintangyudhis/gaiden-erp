@@ -10,6 +10,7 @@ use App\Filament\Resources\Contacts\Tables\ContactsTable;
 use App\Models\Contact;
 use BackedEnum;
 use UnitEnum;
+use App\Filament\Concerns\AuthorizesMasterData;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -17,6 +18,8 @@ use Filament\Tables\Table;
 
 class ContactResource extends Resource
 {
+    use AuthorizesMasterData;
+
     protected static ?string $model = Contact::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
