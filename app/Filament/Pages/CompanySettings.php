@@ -21,6 +21,8 @@ class CompanySettings extends Page
 
     protected static string|UnitEnum|null $navigationGroup = 'Pengaturan';
 
+    protected static ?int $navigationSort = 30;
+
     protected static ?string $navigationLabel = 'Pengaturan Perusahaan';
 
     protected static ?string $title = 'Pengaturan Perusahaan';

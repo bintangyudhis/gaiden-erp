@@ -26,6 +26,8 @@ class UnitResource extends Resource
 
     protected static string | UnitEnum | null $navigationGroup = 'Master Data';
 
+    protected static ?int $navigationSort = 3;
+
     protected static ?string $modelLabel = 'Satuan';
 
     protected static ?string $pluralModelLabel = 'Satuan';

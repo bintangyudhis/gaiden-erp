@@ -26,6 +26,8 @@ class ProductCategoryResource extends Resource
 
     protected static string | UnitEnum | null $navigationGroup = 'Master Data';
 
+    protected static ?int $navigationSort = 4;
+
     protected static ?string $modelLabel = 'Kategori Produk';
 
     protected static ?string $pluralModelLabel = 'Kategori Produk';

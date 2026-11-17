@@ -24,6 +24,8 @@ class UserResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Pengguna dan Peran';
 
+    protected static ?int $navigationSort = 10;
+
     protected static ?string $modelLabel = 'Pengguna';
 
     protected static ?string $pluralModelLabel = 'Pengguna';

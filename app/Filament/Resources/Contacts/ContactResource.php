@@ -26,6 +26,8 @@ class ContactResource extends Resource
 
     protected static string | UnitEnum | null $navigationGroup = 'Pelanggan dan Mitra';
 
+    protected static ?int $navigationSort = 6;
+
     protected static ?string $modelLabel = 'Kontak';
 
     protected static ?string $pluralModelLabel = 'Kontak';

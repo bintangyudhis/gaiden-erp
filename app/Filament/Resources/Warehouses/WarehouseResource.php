@@ -26,6 +26,8 @@ class WarehouseResource extends Resource
 
     protected static string | UnitEnum | null $navigationGroup = 'Master Data';
 
+    protected static ?int $navigationSort = 2;
+
     protected static ?string $modelLabel = 'Gudang';
 
     protected static ?string $pluralModelLabel = 'Gudang';
