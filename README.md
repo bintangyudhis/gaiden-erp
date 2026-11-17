@@ -133,8 +133,10 @@ tahap hosting akhir.
 | FilamentPHP | 5.11 |
 | Livewire | 4.x |
 | TailwindCSS | 4.x |
+| Laravel Sanctum | 4.4 |
+| spatie/laravel-permission | 8.5 |
 | Laravel Tinker | 2.x (dev) |
-| PHPUnit | 11.x (dev) |
+| PHPUnit | 12.x (dev) |
 
 ## Keamanan
 
