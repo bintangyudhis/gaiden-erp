@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             MasterDataSeeder::class,
             CompanySettingSeeder::class,
+            HrSeeder::class,
         ]);
     }
 }
