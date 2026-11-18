@@ -11,4 +11,5 @@ Route::get('/user', function (Request $request) {
 Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/produk', [MasterDataController::class, 'products']);
     Route::get('/kontak', [MasterDataController::class, 'contacts']);
+    Route::get('/karyawan', [MasterDataController::class, 'employees']);
 });
