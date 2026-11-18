@@ -20,10 +20,10 @@ class RolePermissionTest extends TestCase
         $this->seed(RolePermissionSeeder::class);
     }
 
-    public function test_seeder_membuat_lima_peran_dan_sembilan_izin(): void
+    public function test_seeder_membuat_lima_peran_dan_lima_belas_izin(): void
     {
         $this->assertSame(5, Role::count());
-        $this->assertSame(9, Permission::count());
+        $this->assertSame(15, Permission::count());
     }
 
     public function test_super_admin_lolos_semua_izin_lewat_gate_before(): void
@@ -55,6 +55,29 @@ class RolePermissionTest extends TestCase
         $this->assertTrue($staf->can('buat data master'));
         $this->assertTrue($staf->can('ubah data master'));
         $this->assertFalse($staf->can('hapus data master'));
+    }
+
+    public function test_manajer_boleh_menyetujui_cuti_dan_mengelola_penggajian(): void
+    {
+        $manajer = User::factory()->create();
+        $manajer->assignRole('Manajer');
+
+        $this->assertTrue($manajer->can('lihat hr'));
+        $this->assertTrue($manajer->can('buat hr'));
+        $this->assertTrue($manajer->can('ubah hr'));
+        $this->assertFalse($manajer->can('hapus hr'));
+        $this->assertTrue($manajer->can('setujui cuti'));
+        $this->assertTrue($manajer->can('kelola penggajian'));
+    }
+
+    public function test_kasir_tidak_boleh_mengelola_hr(): void
+    {
+        $kasir = User::factory()->create();
+        $kasir->assignRole('Kasir');
+
+        $this->assertFalse($kasir->can('lihat hr'));
+        $this->assertFalse($kasir->can('setujui cuti'));
+        $this->assertFalse($kasir->can('kelola penggajian'));
     }
 
     public function test_admin_boleh_membuka_halaman_pengguna_peran_dan_pengaturan(): void
