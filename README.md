@@ -47,25 +47,54 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 2 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 3 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
-yang mencatat setiap pembuatan, perubahan, dan penghapusan data master. Modul
-lain menyusul sesuai urutan rencana di bawah.
+yang mencatat setiap pembuatan, perubahan, dan penghapusan data master. Hari 3
+membangun modul HR dan Payroll (departemen, jabatan, karyawan, absensi, cuti,
+penggajian) karena modul ini hanya bergantung pada fondasi yang sudah selesai.
+Modul lain menyusul sesuai urutan rencana di bawah.
 
-Rencana 14 hari: hari 1 sampai 3 fondasi dan master data, hari 4 sampai 6
-penjualan dan pembelian, hari 7 sampai 9 inventaris dan akuntansi, hari 10
-sampai 11 HR dan payroll, hari 12 CRM dan laporan, hari 13 API dan integrasi,
-hari 14 audit menyeluruh dan README final.
+Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
+payroll, hari 4 sampai 6 penjualan dan pembelian, hari 7 sampai 9 inventaris
+dan akuntansi, hari 10 sampai 11 CRM dan laporan, hari 12 API dan integrasi,
+hari 13 audit menyeluruh, hari 14 README final dan penutup.
+
+## Modul HR dan Payroll
+
+Menu HR di panel admin berisi Departemen, Jabatan, Karyawan, Absensi, Jenis
+Cuti, Pengajuan Cuti, dan Penggajian. Urutan pengisiannya: buat departemen
+dulu, lalu jabatan di dalam departemen itu, lalu karyawan dengan cabang,
+departemen, jabatan, tanggal masuk, dan gaji pokok. Satu karyawan bisa
+dihubungkan ke satu akun pengguna, supaya nanti ia bisa masuk panel dengan
+perannya sendiri.
+
+Absensi mencatat satu baris per karyawan per hari: jam masuk, jam keluar, dan
+status (hadir, terlambat, izin, sakit, alpa). Jam masuk kerja adalah 08:00;
+masuk sesudah itu dihitung terlambat. Karyawan yang sama tidak bisa punya dua
+baris absensi di tanggal yang sama.
+
+Cuti diajukan lewat Pengajuan Cuti: pilih karyawan, jenis cuti, tanggal mulai
+dan selesai, lalu tulis alasan. Jumlah hari dihitung otomatis termasuk tanggal
+mulai dan selesai. Pengajuan yang masih berstatus diajukan bisa disetujui atau
+ditolak dari tabel oleh pengguna yang punya izin `setujui cuti`; pengajuan yang
+sudah diputuskan tidak bisa diubah lagi. Jenis cuti (misalnya Cuti Tahunan 12
+hari, Cuti Sakit 12 hari, Cuti Melahirkan 90 hari) diatur di menu Jenis Cuti.
+
+Penggajian dihitung per karyawan per periode (format `YYYY-MM`, contoh
+`2026-11`). Rumusnya gaji pokok + tunjangan - potongan, dan hasilnya tidak
+pernah negatif. Slip gaji yang sudah final bisa ditandai dibayar. Endpoint
+`GET /api/v1/karyawan` menampilkan daftar karyawan aktif untuk website lain,
+bisa dicari berdasarkan nama atau NIK dan disaring per departemen.
 
 ## Pengguna, peran, dan log aktivitas
 
 Setiap pengguna masuk dengan email dan kata sandi, lalu hanya membuka menu yang
 diizinkan perannya. Peran bawaan: Super Admin (lolos semua pemeriksaan izin), Admin (memegang
 semua izin yang ada), Manajer (lihat dan ubah data master, lihat pengguna dan
-log), Staf (lihat, buat, dan ubah data master), Kasir (hanya lihat data
-master). Peran dan izin bisa diubah dari menu Pengguna dan Peran di panel
+log, lihat/buat/ubah HR, menyetujui cuti, mengelola penggajian), Staf (lihat,
+buat, dan ubah data master, lihat HR), Kasir (hanya lihat data master). Peran dan izin bisa diubah dari menu Pengguna dan Peran di panel
 admin.
 
 Pengaturan perusahaan (nama, alamat, telepon, email, NPWP, mata uang, tarif
@@ -117,8 +146,8 @@ token. Agar terhubung, ERP dan website yang terhubung keduanya harus online.
    dan tokennya sebagai environment variable, jangan ditulis di kode.
 3. Kirim request dengan header `Authorization: Bearer <token>` dan
    `Accept: application/json`.
-4. Endpoint baca data master: `GET /api/v1/produk` dan `GET /api/v1/kontak`.
-   Endpoint tulis data menyusul bersama modul terkait.
+4. Endpoint baca data master: `GET /api/v1/produk`, `GET /api/v1/kontak`, dan
+   `GET /api/v1/karyawan`. Endpoint tulis data menyusul bersama modul terkait.
 
 Selama pengerjaan, integrasi dibangun dan diuji lokal dengan `php artisan serve`
 dan token percobaan. Penyambungan ke website yang sudah online dilakukan di
