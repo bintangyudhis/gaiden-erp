@@ -20,7 +20,7 @@ class SalesCalculator
             throw new InvalidArgumentException('Qty, harga satuan, dan diskon tidak boleh negatif.');
         }
 
-        return max(0, round($qty * $unitPrice - $discount, 2));
+        return max(0.0, round($qty * $unitPrice - $discount, 2));
     }
 
     /**
@@ -54,7 +54,7 @@ class SalesCalculator
         $discount = min(round($discount, 2), $subtotal);
         $taxable = $subtotal - $discount;
         $tax = round($taxable * $taxRate, 2);
-        $total = max(0, round($taxable + $tax, 2));
+        $total = max(0.0, round($taxable + $tax, 2));
 
         return [
             'subtotal' => $subtotal,
