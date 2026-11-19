@@ -47,13 +47,17 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 3 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 4 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
 yang mencatat setiap pembuatan, perubahan, dan penghapusan data master. Hari 3
 membangun modul HR dan Payroll (departemen, jabatan, karyawan, absensi, cuti,
 penggajian) karena modul ini hanya bergantung pada fondasi yang sudah selesai.
+Hari 4 membangun modul Penjualan (penawaran, sales order, invoice, retur).
+Pembelian menyusul di hari 5 sampai 6. Catatan: pengurangan stok otomatis
+menyusul di modul Inventaris hari 7 sampai 9, jadi modul Penjualan hari ini
+belum mengubah stok.
 Modul lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
@@ -88,13 +92,45 @@ pernah negatif. Slip gaji yang sudah final bisa ditandai dibayar. Endpoint
 `GET /api/v1/karyawan` menampilkan daftar karyawan aktif untuk website lain,
 bisa dicari berdasarkan nama atau NIK dan disaring per departemen.
 
+## Modul Penjualan
+
+Menu Penjualan di panel admin berisi Penawaran, Sales Order, Invoice
+Penjualan, dan Retur Penjualan. Cara kerja bisnisnya mengikuti alur jual
+biasa: penawaran dibuat untuk pelanggan, kalau pelanggan setuju penawaran
+disetujui dan berubah jadi sales order, order yang dikonfirmasi berubah jadi
+invoice, dan invoice yang sudah dibayar pelanggan ditandai lunas. Retur dibuat
+dari invoice yang barangnya dikembalikan pelanggan, lalu disetujui atau
+ditolak.
+
+Setiap dokumen punya nomor otomatis (penawaran `QTN-YYYYMM-0001`, order
+`SO-YYYYMM-0001`, invoice `INV-YYYYMM-0001`, retur `RTJ-YYYYMM-0001`),
+pelanggan, cabang, gudang, tanggal, dan catatan. Baris item diisi produk,
+jumlah, harga satuan, dan diskon; subtotal tiap baris dihitung otomatis.
+Total dokumen dihitung dari subtotal dikurangi diskon lalu ditambah PPN 11
+persen, dan total tidak pernah negatif. Invoice yang belum lunas dihitung
+sebagai piutang berjalan di dasbor.
+
+Cara pakai di panel: buka menu Penawaran lalu isi pelanggan, tanggal, dan
+item, lalu simpan. Dari tabel penawaran, tombol Setujui dan Buat Sales Order
+hanya muncul untuk penawaran yang belum diputuskan dan pengguna yang punya
+izin `setujui penawaran`. Dari tabel sales order, tombol Konfirmasi dan Buat
+Invoice hanya muncul untuk order berstatus draft. Dari tabel invoice, tombol
+Tandai Lunas hanya muncul untuk invoice yang belum lunas dan pengguna yang
+punya izin `kelola invoice`. Dokumen yang sudah diputuskan atau sudah lunas
+tidak bisa diubah statusnya lagi.
+
+Endpoint `GET /api/v1/penjualan` menampilkan daftar invoice untuk website
+lain, bisa disaring berdasarkan status dan dicari berdasarkan nomor invoice.
+Pengurangan stok otomatis belum jalan di modul ini; stok baru berkurang
+otomatis setelah modul Inventaris selesai di hari 7 sampai 9.
+
 ## Pengguna, peran, dan log aktivitas
 
 Setiap pengguna masuk dengan email dan kata sandi, lalu hanya membuka menu yang
 diizinkan perannya. Peran bawaan: Super Admin (lolos semua pemeriksaan izin), Admin (memegang
 semua izin yang ada), Manajer (lihat dan ubah data master, lihat pengguna dan
 log, lihat/buat/ubah HR, menyetujui cuti, mengelola penggajian), Staf (lihat,
-buat, dan ubah data master, lihat HR), Kasir (hanya lihat data master). Peran dan izin bisa diubah dari menu Pengguna dan Peran di panel
+buat, dan ubah data master, lihat HR), Kasir (hanya lihat data master, lihat dan buat penjualan). Peran dan izin bisa diubah dari menu Pengguna dan Peran di panel
 admin.
 
 Pengaturan perusahaan (nama, alamat, telepon, email, NPWP, mata uang, tarif
@@ -103,7 +139,10 @@ adalah 11 persen dan dipakai modul penjualan dan pembelian nanti.
 
 Setiap pembuatan, perubahan, dan penghapusan data master tercatat di Log
 Aktivitas (menu Keamanan) beserta pengguna, waktu, dan nilai lama serta baru
-untuk perubahan. Log tidak bisa diubah atau dihapus dari panel.
+untuk perubahan. Log tidak bisa diubah atau dihapus dari panel. Peran untuk
+modul Penjualan: Manajer boleh lihat, buat, dan ubah penjualan, menyetujui
+penawaran, dan mengelola invoice; Staf hanya boleh melihat penjualan; Kasir
+boleh melihat dan membuat penjualan.
 
 - PHP 8.3 atau lebih baru, ekstensi: mbstring, curl, sqlite3 (dev), xml, zip, intl
 - Composer 2.0 atau lebih baru
