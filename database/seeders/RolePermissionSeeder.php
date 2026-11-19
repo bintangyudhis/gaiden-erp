@@ -27,6 +27,12 @@ class RolePermissionSeeder extends Seeder
             'hapus hr',
             'setujui cuti',
             'kelola penggajian',
+            'lihat penjualan',
+            'buat penjualan',
+            'ubah penjualan',
+            'hapus penjualan',
+            'setujui penawaran',
+            'kelola invoice',
         ];
 
         foreach ($permissions as $name) {
@@ -47,15 +53,23 @@ class RolePermissionSeeder extends Seeder
                 'ubah hr',
                 'setujui cuti',
                 'kelola penggajian',
+                'lihat penjualan',
+                'buat penjualan',
+                'ubah penjualan',
+                'setujui penawaran',
+                'kelola invoice',
             ],
             'Staf' => [
                 'lihat data master',
                 'buat data master',
                 'ubah data master',
                 'lihat hr',
+                'lihat penjualan',
             ],
             'Kasir' => [
                 'lihat data master',
+                'lihat penjualan',
+                'buat penjualan',
             ],
         ];
 
