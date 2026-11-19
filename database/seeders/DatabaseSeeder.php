@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             MasterDataSeeder::class,
             CompanySettingSeeder::class,
             HrSeeder::class,
+            SalesSeeder::class,
         ]);
     }
 }
