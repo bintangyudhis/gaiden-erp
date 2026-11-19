@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\HasDocumentNumber;
+use App\Models\Concerns\LogsActivity;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use LogicException;
+
+class SalesReturn extends Model
+{
+    use HasFactory;
+    use HasDocumentNumber;
+    use LogsActivity;
+
+    public const DOCUMENT_PREFIX = 'RTJ';
+
+    public const STATUS_DRAFT = 'draft';
+
+    public const STATUS_APPROVED = 'disetujui';
+
+    public const STATUS_REJECTED = 'ditolak';
+
+    protected $fillable = [
+        'number',
+        'sales_invoice_id',
+        'contact_id',
+        'branch_id',
+        'warehouse_id',
+        'date',
+        'status',
+        'subtotal',
+        'discount',
+        'tax',
+        'total',
+        'notes',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date',
+            'subtotal' => 'decimal:2',
+            'discount' => 'decimal:2',
+            'tax' => 'decimal:2',
+            'total' => 'decimal:2',
+        ];
+    }
+
+    public function salesInvoice(): BelongsTo
+    {
+        return $this->belongsTo(SalesInvoice::class);
+    }
+
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class);
+    }
+
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(Branch::class);
+    }
+
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class);
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(SalesReturnItem::class);
+    }
+
+    /** Retur yang sudah disetujui atau ditolak tidak bisa diubah lagi. */
+    public function isDecided(): bool
+    {
+        return in_array($this->status, [self::STATUS_APPROVED, self::STATUS_REJECTED], true);
+    }
+
+    public function approve(): void
+    {
+        if ($this->isDecided()) {
+            throw new LogicException('Retur yang sudah diputuskan tidak bisa disetujui lagi.');
+        }
+
+        $this->update(['status' => self::STATUS_APPROVED]);
+    }
+
+    public function reject(): void
+    {
+        if ($this->isDecided()) {
+            throw new LogicException('Retur yang sudah diputuskan tidak bisa ditolak lagi.');
+        }
+
+        $this->update(['status' => self::STATUS_REJECTED]);
+    }
+}
