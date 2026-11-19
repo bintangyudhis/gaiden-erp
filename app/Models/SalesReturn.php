@@ -12,8 +12,8 @@ use LogicException;
 
 class SalesReturn extends Model
 {
-    use HasFactory;
     use HasDocumentNumber;
+    use HasFactory;
     use LogsActivity;
 
     public const DOCUMENT_PREFIX = 'RTJ';

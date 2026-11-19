@@ -12,8 +12,8 @@ use LogicException;
 
 class SalesOrder extends Model
 {
-    use HasFactory;
     use HasDocumentNumber;
+    use HasFactory;
     use LogsActivity;
 
     public const DOCUMENT_PREFIX = 'SO';
@@ -104,6 +104,7 @@ class SalesOrder extends Model
         $this->update(['status' => self::STATUS_CONFIRMED]);
 
         $invoice = SalesInvoice::create([
+            'number' => SalesInvoice::generateNumber(SalesInvoice::DOCUMENT_PREFIX),
             'sales_order_id' => $this->id,
             'contact_id' => $this->contact_id,
             'branch_id' => $this->branch_id,

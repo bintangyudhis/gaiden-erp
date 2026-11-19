@@ -8,7 +8,6 @@ use App\Models\Product;
 use App\Models\Quotation;
 use App\Models\QuotationItem;
 use App\Models\SalesInvoice;
-use App\Models\SalesInvoiceItem;
 use App\Models\SalesOrder;
 use App\Models\SalesOrderItem;
 use App\Models\SalesReturn;
@@ -44,6 +43,7 @@ class SalesSeeder extends Seeder
 
         // Penawaran yang masih menunggu: belum diputuskan.
         $quotation = Quotation::create([
+            'number' => Quotation::generateNumber(Quotation::DOCUMENT_PREFIX),
             'contact_id' => $customer->id,
             'branch_id' => $branch?->id,
             'warehouse_id' => $warehouse?->id,
@@ -65,6 +65,7 @@ class SalesSeeder extends Seeder
 
         // Alur lengkap: penawaran disetujui jadi order, order dikonfirmasi jadi invoice lunas.
         $approvedQuotation = Quotation::create([
+            'number' => Quotation::generateNumber(Quotation::DOCUMENT_PREFIX),
             'contact_id' => $customer->id,
             'branch_id' => $branch?->id,
             'warehouse_id' => $warehouse?->id,
@@ -100,6 +101,7 @@ class SalesSeeder extends Seeder
         ], $returnItems), 0);
 
         $retur = SalesReturn::create([
+            'number' => SalesReturn::generateNumber(SalesReturn::DOCUMENT_PREFIX),
             'sales_invoice_id' => $invoice->id,
             'contact_id' => $customer->id,
             'branch_id' => $branch?->id,
@@ -122,6 +124,7 @@ class SalesSeeder extends Seeder
 
         // Satu invoice yang belum lunas, sebagai contoh piutang berjalan.
         $openOrder = SalesOrder::create([
+            'number' => SalesOrder::generateNumber(SalesOrder::DOCUMENT_PREFIX),
             'contact_id' => $customer->id,
             'branch_id' => $branch?->id,
             'warehouse_id' => $warehouse?->id,

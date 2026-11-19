@@ -12,8 +12,8 @@ use LogicException;
 
 class SalesInvoice extends Model
 {
-    use HasFactory;
     use HasDocumentNumber;
+    use HasFactory;
     use LogsActivity;
 
     public const DOCUMENT_PREFIX = 'INV';

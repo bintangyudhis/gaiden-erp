@@ -2,7 +2,6 @@
 
 namespace Tests\Unit;
 
-use App\Models\Quotation;
 use App\Services\SalesCalculator;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;

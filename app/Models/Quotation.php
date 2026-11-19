@@ -12,8 +12,8 @@ use LogicException;
 
 class Quotation extends Model
 {
-    use HasFactory;
     use HasDocumentNumber;
+    use HasFactory;
     use LogsActivity;
 
     public const DOCUMENT_PREFIX = 'QTN';
@@ -94,6 +94,7 @@ class Quotation extends Model
         $this->update(['status' => self::STATUS_APPROVED]);
 
         $order = SalesOrder::create([
+            'number' => SalesOrder::generateNumber(SalesOrder::DOCUMENT_PREFIX),
             'quotation_id' => $this->id,
             'contact_id' => $this->contact_id,
             'branch_id' => $this->branch_id,
