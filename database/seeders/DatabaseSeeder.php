@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             CompanySettingSeeder::class,
             HrSeeder::class,
             SalesSeeder::class,
+            PurchaseSeeder::class,
         ]);
     }
 }
