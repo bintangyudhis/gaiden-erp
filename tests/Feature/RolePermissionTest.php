@@ -20,10 +20,10 @@ class RolePermissionTest extends TestCase
         $this->seed(RolePermissionSeeder::class);
     }
 
-    public function test_seeder_membuat_lima_peran_dan_dua_puluh_satu_izin(): void
+    public function test_seeder_membuat_lima_peran_dan_dua_puluh_tujuh_izin(): void
     {
         $this->assertSame(5, Role::count());
-        $this->assertSame(21, Permission::count());
+        $this->assertSame(27, Permission::count());
     }
 
     public function test_super_admin_lolos_semua_izin_lewat_gate_before(): void
