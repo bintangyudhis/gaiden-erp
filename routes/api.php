@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\MasterDataController;
+use App\Http\Controllers\Api\V1\PurchaseController;
 use App\Http\Controllers\Api\V1\SalesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -14,4 +15,5 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/kontak', [MasterDataController::class, 'contacts']);
     Route::get('/karyawan', [MasterDataController::class, 'employees']);
     Route::get('/penjualan', [SalesController::class, 'invoices']);
+    Route::get('/pembelian', [PurchaseController::class, 'purchaseOrders']);
 });
