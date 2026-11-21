@@ -47,7 +47,7 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 5 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 6 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
@@ -56,7 +56,9 @@ membangun modul HR dan Payroll (departemen, jabatan, karyawan, absensi, cuti,
 penggajian) karena modul ini hanya bergantung pada fondasi yang sudah selesai.
 Hari 4 membangun modul Penjualan (penawaran, sales order, invoice, retur).
 Hari 5 membangun modul Pembelian bagian pertama (purchase order dan
-penerimaan barang). Invoice pembelian dan retur pembelian menyusul di hari 6.
+penerimaan barang). Hari 6 menyelesaikan modul Pembelian: penerimaan yang
+ditandai diterima otomatis membuat invoice pembelian (hutang ke pemasok),
+invoice bisa ditandai lunas, dan retur pembelian bisa disetujui atau ditolak.
 Catatan: penambahan stok otomatis menyusul di modul Inventaris hari 7 sampai
 9, jadi modul Pembelian hari ini belum mengubah stok.
 Modul lain menyusul sesuai urutan rencana di bawah.
@@ -127,15 +129,21 @@ otomatis setelah modul Inventaris selesai di hari 7 sampai 9.
 
 ## Modul Pembelian
 
-Menu Pembelian di panel admin berisi Purchase Order dan Penerimaan Barang.
+Menu Pembelian di panel admin berisi Purchase Order, Penerimaan Barang,
+Invoice Pembelian, dan Retur Pembelian.
 Cara kerja bisnisnya mengikuti alur beli biasa: purchase order dibuat untuk
 pemasok, kalau sudah disepakati purchase order disetujui dan berubah jadi
 penerimaan barang, lalu barang yang datang diperiksa dan penerimaan ditandai
-diterima. Invoice pembelian dan retur pembelian menyusul di hari 6.
+diterima. Saat penerimaan ditandai diterima, invoice pembelian dibuat otomatis
+dari penerimaan itu dan menjadi hutang ke pemasok sampai ditandai lunas.
+Barang rusak atau tidak sesuai bisa dikembalikan lewat retur pembelian yang
+disetujui atau ditolak manajer.
 
 Setiap dokumen punya nomor otomatis (purchase order `PO-YYYYMM-0001`,
-penerimaan `GRN-YYYYMM-0001`), pemasok, cabang, gudang, tanggal, dan catatan.
-Purchase order juga punya tanggal perkiraan datang. Baris item diisi produk,
+penerimaan `GRN-YYYYMM-0001`, invoice pembelian `PIN-YYYYMM-0001`, retur
+pembelian `RTB-YYYYMM-0001`), pemasok, cabang, gudang, tanggal, dan catatan.
+Purchase order juga punya tanggal perkiraan datang, invoice pembelian juga
+punya tanggal jatuh tempo (bawaan 14 hari setelah tanggal invoice). Baris item diisi produk,
 jumlah, harga beli, dan diskon; subtotal tiap baris dihitung otomatis. Harga
 beli terisi otomatis dari harga beli produk saat produk dipilih. Total dokumen
 dihitung dari subtotal dikurangi diskon lalu ditambah PPN 11 persen, dan total
@@ -147,12 +155,18 @@ Setujui dan Buat Penerimaan hanya muncul untuk purchase order yang belum
 diputuskan dan pengguna yang punya izin `setujui purchase order`; tombol Tolak
 hanya muncul untuk purchase order draft atau terkirim. Dari tabel penerimaan
 barang, tombol Tandai Diterima dan Batalkan hanya muncul untuk penerimaan yang
-masih draft dan pengguna yang punya izin `kelola penerimaan barang`. Dokumen
-yang sudah diputuskan tidak bisa diubah statusnya lagi.
+masih draft dan pengguna yang punya izin `kelola penerimaan barang`. Dari tabel
+invoice pembelian, tombol Tandai Lunas hanya muncul untuk invoice yang belum
+lunas atau dibatalkan dan pengguna yang punya izin `kelola invoice pembelian`.
+Dari tabel retur pembelian, tombol Setujui dan Tolak hanya muncul untuk retur
+yang belum diputuskan dan pengguna yang punya izin `kelola retur pembelian`.
+Dokumen yang sudah diputuskan tidak bisa diubah statusnya lagi.
 
 Endpoint `GET /api/v1/pembelian` menampilkan daftar purchase order untuk
 website lain, bisa disaring berdasarkan status dan dicari berdasarkan nomor
-purchase order. Penambahan stok otomatis belum jalan di modul ini; stok baru
+purchase order. Endpoint `GET /api/v1/pembelian/invoice` menampilkan daftar
+invoice pembelian dengan cara yang sama, untuk memantau hutang ke pemasok dari
+website lain. Penambahan stok otomatis belum jalan di modul ini; stok baru
 bertambah otomatis setelah modul Inventaris selesai di hari 7 sampai 9.
 
 ## Pengguna, peran, dan log aktivitas
