@@ -16,4 +16,5 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/karyawan', [MasterDataController::class, 'employees']);
     Route::get('/penjualan', [SalesController::class, 'invoices']);
     Route::get('/pembelian', [PurchaseController::class, 'purchaseOrders']);
+    Route::get('/pembelian/invoice', [PurchaseController::class, 'invoices']);
 });
