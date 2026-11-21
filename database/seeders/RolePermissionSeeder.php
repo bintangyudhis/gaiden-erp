@@ -39,6 +39,8 @@ class RolePermissionSeeder extends Seeder
             'hapus pembelian',
             'setujui purchase order',
             'kelola penerimaan barang',
+            'kelola invoice pembelian',
+            'kelola retur pembelian',
         ];
 
         foreach ($permissions as $name) {
@@ -69,6 +71,8 @@ class RolePermissionSeeder extends Seeder
                 'ubah pembelian',
                 'setujui purchase order',
                 'kelola penerimaan barang',
+                'kelola invoice pembelian',
+                'kelola retur pembelian',
             ],
             'Staf' => [
                 'lihat data master',
