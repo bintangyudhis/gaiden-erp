@@ -82,6 +82,11 @@ class PurchaseOrder extends Model
         return $this->hasMany(GoodsReceipt::class);
     }
 
+    public function purchaseInvoices(): HasMany
+    {
+        return $this->hasMany(PurchaseInvoice::class);
+    }
+
     /** Purchase order yang sudah selesai atau dibatalkan tidak bisa diubah lagi. */
     public function isDecided(): bool
     {
