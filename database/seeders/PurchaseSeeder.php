@@ -7,6 +7,8 @@ use App\Models\Contact;
 use App\Models\Product;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderItem;
+use App\Models\PurchaseReturn;
+use App\Models\PurchaseReturnItem;
 use App\Models\Warehouse;
 use App\Services\PurchaseCalculator;
 use Illuminate\Database\Seeder;
@@ -83,6 +85,36 @@ class PurchaseSeeder extends Seeder
         }
 
         $receipt = $approvedOrder->approve();
-        $receipt->receive();
+        $invoice = $receipt->receive();
+
+        // Invoice dari penerimaan langsung lunas: hutang ke pemasok terbayar.
+        $invoice->markAsPaid();
+
+        // Sebagian kabel rusak, dikembalikan ke pemasok dan retur disetujui.
+        $returnTotals = PurchaseCalculator::calculate([
+            ['qty' => 5, 'unit_price' => 15000, 'discount' => 0],
+        ]);
+
+        $return = PurchaseReturn::create([
+            'number' => PurchaseReturn::generateNumber(PurchaseReturn::DOCUMENT_PREFIX),
+            'purchase_invoice_id' => $invoice->id,
+            'contact_id' => $supplier->id,
+            'branch_id' => $branch?->id,
+            'warehouse_id' => $warehouse?->id,
+            'date' => today(),
+            'status' => PurchaseReturn::STATUS_DRAFT,
+            'notes' => 'Retur contoh: 5 kabel rusak dikembalikan ke PT Sumber Elektronik.',
+            ...$returnTotals,
+        ]);
+
+        PurchaseReturnItem::create([
+            'purchase_return_id' => $return->id,
+            'product_id' => $kabel->id,
+            'qty' => 5,
+            'unit_price' => 15000,
+            'discount' => 0,
+        ]);
+
+        $return->approve();
     }
 }
