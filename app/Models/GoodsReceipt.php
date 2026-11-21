@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use LogicException;
 
 class GoodsReceipt extends Model
@@ -75,6 +76,11 @@ class GoodsReceipt extends Model
         return $this->hasMany(GoodsReceiptItem::class);
     }
 
+    public function purchaseInvoice(): HasOne
+    {
+        return $this->hasOne(PurchaseInvoice::class);
+    }
+
     /** Penerimaan yang sudah diterima atau dibatalkan tidak bisa diubah lagi. */
     public function isDecided(): bool
     {
@@ -87,17 +93,20 @@ class GoodsReceipt extends Model
     }
 
     /**
-     * Tandai barang sudah diterima di gudang. Stok baru bertambah otomatis
-     * setelah modul Inventaris selesai di hari 7 sampai 9; hari ini status
-     * saja yang berubah, dan invoice pembelian menyusul di hari 6.
+     * Tandai barang sudah diterima di gudang, lalu buat invoice pembelian
+     * dari penerimaan ini. Invoice menjadi hutang ke pemasok sampai lunas.
+     * Stok baru bertambah otomatis setelah modul Inventaris selesai di
+     * hari 7 sampai 9; hari ini status saja yang berubah.
      */
-    public function receive(): void
+    public function receive(): PurchaseInvoice
     {
         if ($this->isDecided()) {
             throw new LogicException('Penerimaan barang yang sudah diterima atau dibatalkan tidak bisa diterima lagi.');
         }
 
         $this->update(['status' => self::STATUS_RECEIVED]);
+
+        return PurchaseInvoice::createFromReceipt($this->fresh());
     }
 
     public function cancel(): void
