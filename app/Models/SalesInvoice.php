@@ -124,15 +124,19 @@ class SalesInvoice extends Model
                 'paid_at' => now(),
             ]);
 
-            foreach ($invoice->items as $item) {
-                StockService::decrease(
-                    $item->product,
-                    $invoice->warehouse,
-                    (float) $item->qty,
-                    StockMovement::TYPE_OUT,
-                    'SalesInvoice',
-                    $invoice->number,
-                );
+            // Dokumen tanpa gudang tidak mengubah stok, karena stok
+            // dicatat per produk per gudang.
+            if ($invoice->warehouse) {
+                foreach ($invoice->items as $item) {
+                    StockService::decrease(
+                        $item->product,
+                        $invoice->warehouse,
+                        (float) $item->qty,
+                        StockMovement::TYPE_OUT,
+                        'SalesInvoice',
+                        $invoice->number,
+                    );
+                }
             }
         });
     }

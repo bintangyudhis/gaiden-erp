@@ -99,15 +99,19 @@ class PurchaseReturn extends Model
 
             $return->update(['status' => self::STATUS_APPROVED]);
 
-            foreach ($return->items as $item) {
-                StockService::decrease(
-                    $item->product,
-                    $return->warehouse,
-                    (float) $item->qty,
-                    StockMovement::TYPE_OUT,
-                    'PurchaseReturn',
-                    $return->number,
-                );
+            // Dokumen tanpa gudang tidak mengubah stok, karena stok
+            // dicatat per produk per gudang.
+            if ($return->warehouse) {
+                foreach ($return->items as $item) {
+                    StockService::decrease(
+                        $item->product,
+                        $return->warehouse,
+                        (float) $item->qty,
+                        StockMovement::TYPE_OUT,
+                        'PurchaseReturn',
+                        $return->number,
+                    );
+                }
             }
         });
     }

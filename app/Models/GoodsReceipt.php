@@ -113,15 +113,19 @@ class GoodsReceipt extends Model
 
             $invoice = PurchaseInvoice::createFromReceipt($receipt->fresh());
 
-            foreach ($receipt->items as $item) {
-                StockService::increase(
-                    $item->product,
-                    $receipt->warehouse,
-                    (float) $item->qty,
-                    StockMovement::TYPE_IN,
-                    'GoodsReceipt',
-                    $receipt->number,
-                );
+            // Dokumen tanpa gudang tidak mengubah stok, karena stok
+            // dicatat per produk per gudang.
+            if ($receipt->warehouse) {
+                foreach ($receipt->items as $item) {
+                    StockService::increase(
+                        $item->product,
+                        $receipt->warehouse,
+                        (float) $item->qty,
+                        StockMovement::TYPE_IN,
+                        'GoodsReceipt',
+                        $receipt->number,
+                    );
+                }
             }
 
             return $invoice;
