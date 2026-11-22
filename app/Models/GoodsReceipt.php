@@ -4,10 +4,12 @@ namespace App\Models;
 
 use App\Models\Concerns\HasDocumentNumber;
 use App\Models\Concerns\LogsActivity;
+use App\Services\StockService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use LogicException;
 
@@ -93,10 +95,10 @@ class GoodsReceipt extends Model
     }
 
     /**
-     * Tandai barang sudah diterima di gudang, lalu buat invoice pembelian
-     * dari penerimaan ini. Invoice menjadi hutang ke pemasok sampai lunas.
-     * Stok baru bertambah otomatis setelah modul Inventaris selesai di
-     * hari 7 sampai 9; hari ini status saja yang berubah.
+     * Tandai barang sudah diterima di gudang, buat invoice pembelian
+     * dari penerimaan ini, lalu tambah stok tiap item ke gudang
+     * penerimaan. Invoice menjadi hutang ke pemasok sampai lunas.
+     * Semua perubahan dalam satu transaksi.
      */
     public function receive(): PurchaseInvoice
     {
@@ -104,9 +106,26 @@ class GoodsReceipt extends Model
             throw new LogicException('Penerimaan barang yang sudah diterima atau dibatalkan tidak bisa diterima lagi.');
         }
 
-        $this->update(['status' => self::STATUS_RECEIVED]);
+        return DB::transaction(function () {
+            $receipt = $this->fresh();
 
-        return PurchaseInvoice::createFromReceipt($this->fresh());
+            $receipt->update(['status' => self::STATUS_RECEIVED]);
+
+            $invoice = PurchaseInvoice::createFromReceipt($receipt->fresh());
+
+            foreach ($receipt->items as $item) {
+                StockService::increase(
+                    $item->product,
+                    $receipt->warehouse,
+                    (float) $item->qty,
+                    StockMovement::TYPE_IN,
+                    'GoodsReceipt',
+                    $receipt->number,
+                );
+            }
+
+            return $invoice;
+        });
     }
 
     public function cancel(): void
