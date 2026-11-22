@@ -100,7 +100,7 @@ class MasterDataTest extends TestCase
         $this->seed();
 
         $this->assertSame(2, Branch::count());
-        $this->assertSame(1, Warehouse::count());
+        $this->assertSame(2, Warehouse::count());
         $this->assertSame(4, Unit::count());
         $this->assertSame(2, ProductCategory::count());
         $this->assertSame(2, Product::count());
