@@ -70,6 +70,7 @@ class InventorySeeder extends Seeder
 
         if ($kabel && StockTransfer::count() === 0) {
             $transfer = StockTransfer::create([
+                'number' => StockTransfer::generateNumber(StockTransfer::DOCUMENT_PREFIX),
                 'from_warehouse_id' => $utama->id,
                 'to_warehouse_id' => $cadangan->id,
                 'branch_id' => $pusat->id,

@@ -60,7 +60,9 @@ class InventoryApiTest extends TestCase
 
         $response->assertOk();
         $this->assertCount(2, $response->json('data'));
-        $this->assertSame('PRD-0001', $response->json('data.0.product.sku'));
+        // Daftar stok diurutkan dari stok paling sedikit, untuk memudahkan pesan ulang.
+        $this->assertSame('PRD-0002', $response->json('data.0.product.sku'));
+        $this->assertSame('10.00', $response->json('data.0.quantity'));
     }
 
     public function test_api_daftar_stok_bisa_dicari_nama_produk(): void
