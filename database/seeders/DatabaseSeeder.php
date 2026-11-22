@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             HrSeeder::class,
             SalesSeeder::class,
             PurchaseSeeder::class,
+            InventorySeeder::class,
         ]);
     }
 }
