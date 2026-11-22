@@ -47,7 +47,7 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 6 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 7 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
@@ -59,8 +59,12 @@ Hari 5 membangun modul Pembelian bagian pertama (purchase order dan
 penerimaan barang). Hari 6 menyelesaikan modul Pembelian: penerimaan yang
 ditandai diterima otomatis membuat invoice pembelian (hutang ke pemasok),
 invoice bisa ditandai lunas, dan retur pembelian bisa disetujui atau ditolak.
-Catatan: penambahan stok otomatis menyusul di modul Inventaris hari 7 sampai
-9, jadi modul Pembelian hari ini belum mengubah stok.
+Hari 7 membangun modul Inventaris bagian pertama: stok per produk per gudang
+dengan batas minimum, mutasi stok yang mencatat stok sebelum dan sesudah tiap
+perubahan, dan transfer stok antar gudang. Sejak hari ini stok berubah otomatis:
+penerimaan barang yang ditandai diterima menambah stok, invoice penjualan yang
+ditandai lunas mengurangi stok, retur penjualan yang disetujui mengembalikan
+stok, dan retur pembelian yang disetujui mengurangi stok.
 Modul lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
@@ -124,8 +128,8 @@ tidak bisa diubah statusnya lagi.
 
 Endpoint `GET /api/v1/penjualan` menampilkan daftar invoice untuk website
 lain, bisa disaring berdasarkan status dan dicari berdasarkan nomor invoice.
-Pengurangan stok otomatis belum jalan di modul ini; stok baru berkurang
-otomatis setelah modul Inventaris selesai di hari 7 sampai 9.
+Pengurangan stok otomatis berjalan sejak modul Inventaris selesai di hari 7:
+invoice yang ditandai lunas mengurangi stok di gudang invoice.
 
 ## Modul Pembelian
 
@@ -166,8 +170,55 @@ Endpoint `GET /api/v1/pembelian` menampilkan daftar purchase order untuk
 website lain, bisa disaring berdasarkan status dan dicari berdasarkan nomor
 purchase order. Endpoint `GET /api/v1/pembelian/invoice` menampilkan daftar
 invoice pembelian dengan cara yang sama, untuk memantau hutang ke pemasok dari
-website lain. Penambahan stok otomatis belum jalan di modul ini; stok baru
-bertambah otomatis setelah modul Inventaris selesai di hari 7 sampai 9.
+website lain. Stok bertambah otomatis saat penerimaan ditandai diterima, karena
+modul Inventaris sudah selesai di hari 7.
+
+## Modul Inventaris
+
+Menu Inventaris di panel admin berisi Stok, Mutasi Stok, dan Transfer Stok.
+Cara kerja bisnisnya: setiap produk punya stok di tiap gudang, jadi produk yang
+sama bisa berjumlah beda di Gudang Utama dan Gudang Cadangan. Stok tidak diubah
+langsung dari angka di tabel; stok berubah lewat dokumen bisnis (penerimaan,
+penjualan, retur, transfer, opname) dan setiap perubahan dicatat sebagai mutasi
+dengan jumlah sebelum dan sesudah, supaya selisih stok selalu bisa ditelusuri
+sampai ke dokumen sumbernya.
+
+Perubahan stok otomatis berjalan seperti ini: penerimaan barang yang ditandai
+diterima menambah stok di gudang penerimaan, invoice penjualan yang ditandai
+lunas mengurangi stok di gudang invoice, retur penjualan yang disetujui
+mengembalikan stok ke gudang retur, dan retur pembelian yang disetujui
+mengurangi stok di gudang retur karena barang kembali ke pemasok. Dokumen yang
+tidak memilih gudang tidak mengubah stok, karena stok dicatat per produk per
+gudang. Stok boleh minus: barang bisa keluar sebelum stok tercatat, misalnya
+penjualan lama yang baru diinput. Stok minus ditandai di tabel dan dasbor
+supaya segera dikoreksi lewat opname, bukan ditolak diam-diam sehingga
+penjualan tidak bisa dicatat.
+
+Setiap produk di tiap gudang punya stok minimum. Bila stok turun sampai batas
+minimum, produk ditandai Menipis di tabel Stok dan dihitung di dasbor, sebagai
+tanda produk perlu dipesan lagi. Stok minimum diatur dari halaman ubah Stok;
+angka stok sendiri tidak bisa diubah dari form, hanya lewat mutasi.
+
+Transfer stok memindahkan barang antar gudang. Transfer punya nomor otomatis
+(`TRF-YYYYMM-0001`), gudang asal, gudang tujuan, cabang, tanggal, dan item
+produk dengan jumlah. Dari tabel transfer, tombol Selesaikan Transfer hanya
+muncul untuk transfer yang masih draft dan pengguna yang punya izin `kelola
+transfer stok`; saat diselesaikan, stok gudang asal berkurang dan stok gudang
+tujuan bertambah dalam satu transaksi, jadi gagal di tengah berarti tidak ada
+stok yang berubah. Transfer dengan gudang asal dan tujuan yang sama ditolak.
+Tombol Batalkan hanya muncul untuk transfer yang masih draft. Transfer yang
+sudah selesai atau dibatalkan tidak bisa diubah statusnya lagi.
+
+Dasbor menampilkan jumlah produk berstok, nilai stok (dihitung dari harga beli
+produk), jumlah produk menipis, jumlah produk minus, transfer yang masih draft,
+dan mutasi hari ini.
+
+Endpoint `GET /api/v1/stok` menampilkan daftar stok untuk website lain, bisa
+disaring berdasarkan gudang (`warehouse_id`), dicari berdasarkan nama atau SKU
+produk (`search`), dan difilter `menipis` atau `minus` lewat parameter
+`filter`. Endpoint `GET /api/v1/stok/mutasi` menampilkan riwayat mutasi stok,
+bisa disaring berdasarkan produk (`product_id`), gudang (`warehouse_id`), dan
+jenis mutasi (`type`: masuk, keluar, pindah_masuk, pindah_keluar, opname).
 
 ## Pengguna, peran, dan log aktivitas
 
