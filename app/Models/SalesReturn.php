@@ -4,10 +4,12 @@ namespace App\Models;
 
 use App\Models\Concerns\HasDocumentNumber;
 use App\Models\Concerns\LogsActivity;
+use App\Services\StockService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use LogicException;
 
 class SalesReturn extends Model
@@ -81,13 +83,33 @@ class SalesReturn extends Model
         return in_array($this->status, [self::STATUS_APPROVED, self::STATUS_REJECTED], true);
     }
 
+    /**
+     * Setujui retur dan kembalikan stok tiap item ke gudang retur,
+     * karena barang kembali dari pelanggan. Semua perubahan dalam
+     * satu transaksi.
+     */
     public function approve(): void
     {
         if ($this->isDecided()) {
             throw new LogicException('Retur yang sudah diputuskan tidak bisa disetujui lagi.');
         }
 
-        $this->update(['status' => self::STATUS_APPROVED]);
+        DB::transaction(function (): void {
+            $return = $this->fresh();
+
+            $return->update(['status' => self::STATUS_APPROVED]);
+
+            foreach ($return->items as $item) {
+                StockService::increase(
+                    $item->product,
+                    $return->warehouse,
+                    (float) $item->qty,
+                    StockMovement::TYPE_IN,
+                    'SalesReturn',
+                    $return->number,
+                );
+            }
+        });
     }
 
     public function reject(): void
