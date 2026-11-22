@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\MasterDataController;
 use App\Http\Controllers\Api\V1\PurchaseController;
 use App\Http\Controllers\Api\V1\SalesController;
@@ -17,4 +18,6 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/penjualan', [SalesController::class, 'invoices']);
     Route::get('/pembelian', [PurchaseController::class, 'purchaseOrders']);
     Route::get('/pembelian/invoice', [PurchaseController::class, 'invoices']);
+    Route::get('/stok', [InventoryController::class, 'stocks']);
+    Route::get('/stok/mutasi', [InventoryController::class, 'movements']);
 });
