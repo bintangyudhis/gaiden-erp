@@ -41,6 +41,11 @@ class RolePermissionSeeder extends Seeder
             'kelola penerimaan barang',
             'kelola invoice pembelian',
             'kelola retur pembelian',
+            'lihat inventaris',
+            'buat inventaris',
+            'ubah inventaris',
+            'hapus inventaris',
+            'kelola transfer stok',
         ];
 
         foreach ($permissions as $name) {
@@ -73,6 +78,10 @@ class RolePermissionSeeder extends Seeder
                 'kelola penerimaan barang',
                 'kelola invoice pembelian',
                 'kelola retur pembelian',
+                'lihat inventaris',
+                'buat inventaris',
+                'ubah inventaris',
+                'kelola transfer stok',
             ],
             'Staf' => [
                 'lihat data master',
@@ -81,11 +90,13 @@ class RolePermissionSeeder extends Seeder
                 'lihat hr',
                 'lihat penjualan',
                 'lihat pembelian',
+                'lihat inventaris',
             ],
             'Kasir' => [
                 'lihat data master',
                 'lihat penjualan',
                 'buat penjualan',
+                'lihat inventaris',
             ],
         ];
 
