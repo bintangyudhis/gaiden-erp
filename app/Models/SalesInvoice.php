@@ -4,10 +4,12 @@ namespace App\Models;
 
 use App\Models\Concerns\HasDocumentNumber;
 use App\Models\Concerns\LogsActivity;
+use App\Services\StockService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use LogicException;
 
 class SalesInvoice extends Model
@@ -103,15 +105,35 @@ class SalesInvoice extends Model
         return ! $this->isDecided();
     }
 
+    /**
+     * Tandai invoice lunas dan kurangi stok tiap item dari gudang
+     * invoice, karena barang dianggap sudah keluar. Semua perubahan
+     * dalam satu transaksi.
+     */
     public function markAsPaid(): void
     {
         if ($this->isDecided()) {
             throw new LogicException('Invoice yang sudah lunas atau dibatalkan tidak bisa ditandai lunas lagi.');
         }
 
-        $this->update([
-            'status' => self::STATUS_PAID,
-            'paid_at' => now(),
-        ]);
+        DB::transaction(function (): void {
+            $invoice = $this->fresh();
+
+            $invoice->update([
+                'status' => self::STATUS_PAID,
+                'paid_at' => now(),
+            ]);
+
+            foreach ($invoice->items as $item) {
+                StockService::decrease(
+                    $item->product,
+                    $invoice->warehouse,
+                    (float) $item->qty,
+                    StockMovement::TYPE_OUT,
+                    'SalesInvoice',
+                    $invoice->number,
+                );
+            }
+        });
     }
 }
