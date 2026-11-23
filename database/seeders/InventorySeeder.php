@@ -75,20 +75,24 @@ class InventorySeeder extends Seeder
                 ->where('warehouse_id', $utama->id)
                 ->first();
 
+            // Contoh selalu 2 kurang dari stok sistem saat ini, supaya
+            // selisihnya tetap -2 walau seeder lain sudah mengubah stok.
+            $systemQty = $stokKabel ? (float) $stokKabel->quantity : 0;
+
             $opname = StockOpname::create([
                 'number' => StockOpname::generateNumber(StockOpname::DOCUMENT_PREFIX),
                 'warehouse_id' => $utama->id,
                 'branch_id' => $pusat->id,
                 'date' => today(),
                 'status' => StockOpname::STATUS_DRAFT,
-                'notes' => 'Contoh opname draft: kabel terhitung 118, sistem mencatat 120.',
+                'notes' => 'Contoh opname draft: kabel terhitung 2 kurang dari stok sistem.',
             ]);
 
             StockOpnameItem::create([
                 'stock_opname_id' => $opname->id,
                 'product_id' => $kabel->id,
-                'system_qty' => $stokKabel ? (float) $stokKabel->quantity : 0,
-                'counted_qty' => 118,
+                'system_qty' => $systemQty,
+                'counted_qty' => max(0, $systemQty - 2),
             ]);
         }
 
