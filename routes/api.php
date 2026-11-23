@@ -20,4 +20,7 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/pembelian/invoice', [PurchaseController::class, 'invoices']);
     Route::get('/stok', [InventoryController::class, 'stocks']);
     Route::get('/stok/mutasi', [InventoryController::class, 'movements']);
+    Route::get('/stok/opname', [InventoryController::class, 'opnames']);
+    Route::get('/stok/opname/{opname}', [InventoryController::class, 'opname']);
+    Route::get('/stok/peringatan', [InventoryController::class, 'alerts']);
 });

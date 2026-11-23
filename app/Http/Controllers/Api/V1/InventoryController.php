@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Stock;
 use App\Models\StockMovement;
+use App\Models\StockOpname;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -51,5 +52,47 @@ class InventoryController extends Controller
             ->paginate($request->integer('per_page', 15));
 
         return response()->json($movements);
+    }
+
+    public function opnames(Request $request): JsonResponse
+    {
+        $opnames = StockOpname::with(['warehouse:id,name', 'countedBy:id,name'])
+            ->when($request->filled('warehouse_id'), function ($query) use ($request) {
+                $query->where('warehouse_id', $request->integer('warehouse_id'));
+            })
+            ->when($request->filled('status'), function ($query) use ($request) {
+                $query->where('status', $request->string('status'));
+            })
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where('number', 'like', '%'.$request->string('search').'%');
+            })
+            ->orderByDesc('date')
+            ->orderByDesc('id')
+            ->paginate($request->integer('per_page', 15));
+
+        return response()->json($opnames);
+    }
+
+    public function opname(StockOpname $opname): JsonResponse
+    {
+        $opname->load(['warehouse:id,name', 'branch:id,name', 'countedBy:id,name', 'items.product:id,sku,name']);
+
+        return response()->json($opname);
+    }
+
+    public function alerts(Request $request): JsonResponse
+    {
+        $alerts = Stock::with(['product:id,sku,name', 'warehouse:id,name'])
+            ->whereColumn('quantity', '<=', 'min_quantity')
+            ->when($request->filled('warehouse_id'), function ($query) use ($request) {
+                $query->where('warehouse_id', $request->integer('warehouse_id'));
+            })
+            ->when($request->string('filter')->value() === 'minus', function ($query) {
+                $query->where('quantity', '<', 0);
+            })
+            ->orderBy('quantity')
+            ->paginate($request->integer('per_page', 15));
+
+        return response()->json($alerts);
     }
 }
