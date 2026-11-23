@@ -47,7 +47,7 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 7 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 8 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
@@ -65,6 +65,9 @@ perubahan, dan transfer stok antar gudang. Sejak hari ini stok berubah otomatis:
 penerimaan barang yang ditandai diterima menambah stok, invoice penjualan yang
 ditandai lunas mengurangi stok, retur penjualan yang disetujui mengembalikan
 stok, dan retur pembelian yang disetujui mengurangi stok.
+Hari 8 membangun modul Inventaris bagian kedua: opname stok untuk menyesuaikan
+stok sistem ke hasil hitung fisik, dan peringatan stok minimum yang menampilkan
+produk menipis atau minus di satu tempat.
 Modul lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
@@ -175,7 +178,8 @@ modul Inventaris sudah selesai di hari 7.
 
 ## Modul Inventaris
 
-Menu Inventaris di panel admin berisi Stok, Mutasi Stok, dan Transfer Stok.
+Menu Inventaris di panel admin berisi Stok, Mutasi Stok, Transfer Stok, Opname
+Stok, dan Peringatan Stok.
 Cara kerja bisnisnya: setiap produk punya stok di tiap gudang, jadi produk yang
 sama bisa berjumlah beda di Gudang Utama dan Gudang Cadangan. Stok tidak diubah
 langsung dari angka di tabel; stok berubah lewat dokumen bisnis (penerimaan,
@@ -209,9 +213,31 @@ stok yang berubah. Transfer dengan gudang asal dan tujuan yang sama ditolak.
 Tombol Batalkan hanya muncul untuk transfer yang masih draft. Transfer yang
 sudah selesai atau dibatalkan tidak bisa diubah statusnya lagi.
 
+Opname stok dipakai saat hitung fisik di gudang: buat opname dengan nomor
+otomatis (`OPN-YYYYMM-0001`), gudang, tanggal, dan petugas yang menghitung,
+lalu isi tiap produk dengan hasil hitungnya; stok sistem terisi otomatis dari
+gudang saat produk dipilih dan selisihnya langsung terlihat. Dari tabel opname,
+tombol Selesaikan Opname hanya muncul untuk opname yang masih draft dan
+pengguna yang punya izin `kelola opname stok`; saat diselesaikan, stok tiap
+item disesuaikan ke hasil hitung dan selisihnya dicatat sebagai mutasi jenis
+opname dalam satu transaksi. Stok sistem dibaca ulang saat penyelesaian, jadi
+perubahan stok yang terjadi selama opname masih draft tetap tercatat benar.
+Opname tanpa selisih tidak membuat mutasi. Tombol Batalkan hanya muncul untuk
+opname yang masih draft; opname yang sudah selesai atau dibatalkan tidak bisa
+diubah statusnya lagi.
+
+Peringatan Stok menampilkan semua produk yang stoknya sudah sampai atau di
+bawah batas minimum, dengan label Menipis atau Minus. Halaman ini hanya bisa
+dibaca: stok diperbaiki lewat opname, bukan dari halaman ini. Dari tiap baris
+peringatan, tombol Buat Opname membuat draf opname untuk gudang dan produk itu
+supaya selisihnya segera dihitung; tombol ini hanya muncul untuk pengguna yang
+punya izin `kelola opname stok`. Perintah `php artisan erp:cek-stok-minimum`
+menampilkan daftar yang sama di terminal (tambah `--minus` untuk stok minus
+saja), cocok dipasang di penjadwal server untuk pengecekan rutin.
+
 Dasbor menampilkan jumlah produk berstok, nilai stok (dihitung dari harga beli
 produk), jumlah produk menipis, jumlah produk minus, transfer yang masih draft,
-dan mutasi hari ini.
+opname yang masih draft, dan mutasi hari ini.
 
 Endpoint `GET /api/v1/stok` menampilkan daftar stok untuk website lain, bisa
 disaring berdasarkan gudang (`warehouse_id`), dicari berdasarkan nama atau SKU
@@ -219,6 +245,11 @@ produk (`search`), dan difilter `menipis` atau `minus` lewat parameter
 `filter`. Endpoint `GET /api/v1/stok/mutasi` menampilkan riwayat mutasi stok,
 bisa disaring berdasarkan produk (`product_id`), gudang (`warehouse_id`), dan
 jenis mutasi (`type`: masuk, keluar, pindah_masuk, pindah_keluar, opname).
+Endpoint `GET /api/v1/stok/opname` menampilkan daftar opname, bisa disaring
+berdasarkan gudang (`warehouse_id`) dan status (`status`), lalu
+`GET /api/v1/stok/opname/{id}` menampilkan satu opname beserta itemnya.
+Endpoint `GET /api/v1/stok/peringatan` menampilkan produk yang stoknya sudah
+sampai batas minimum, bisa disaring berdasarkan gudang dan difilter `minus`.
 
 ## Pengguna, peran, dan log aktivitas
 
