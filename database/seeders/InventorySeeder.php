@@ -6,6 +6,8 @@ use App\Models\Branch;
 use App\Models\Product;
 use App\Models\Stock;
 use App\Models\StockMovement;
+use App\Models\StockOpname;
+use App\Models\StockOpnameItem;
 use App\Models\StockTransfer;
 use App\Models\StockTransferItem;
 use App\Models\Warehouse;
@@ -67,6 +69,28 @@ class InventorySeeder extends Seeder
         }
 
         $kabel = Product::where('sku', 'PRD-0001')->first();
+
+        if ($kabel && StockOpname::count() === 0) {
+            $stokKabel = Stock::where('product_id', $kabel->id)
+                ->where('warehouse_id', $utama->id)
+                ->first();
+
+            $opname = StockOpname::create([
+                'number' => StockOpname::generateNumber(StockOpname::DOCUMENT_PREFIX),
+                'warehouse_id' => $utama->id,
+                'branch_id' => $pusat->id,
+                'date' => today(),
+                'status' => StockOpname::STATUS_DRAFT,
+                'notes' => 'Contoh opname draft: kabel terhitung 118, sistem mencatat 120.',
+            ]);
+
+            StockOpnameItem::create([
+                'stock_opname_id' => $opname->id,
+                'product_id' => $kabel->id,
+                'system_qty' => $stokKabel ? (float) $stokKabel->quantity : 0,
+                'counted_qty' => 118,
+            ]);
+        }
 
         if ($kabel && StockTransfer::count() === 0) {
             $transfer = StockTransfer::create([
