@@ -4,6 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Models\Stock;
 use App\Models\StockMovement;
+use App\Models\StockOpname;
 use App\Models\StockTransfer;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -31,6 +32,9 @@ class InventoryStatsWidget extends StatsOverviewWidget
                 ->color('danger'),
             Stat::make('Transfer Menunggu', StockTransfer::where('status', StockTransfer::STATUS_DRAFT)->count())
                 ->description('Transfer stok yang masih draft')
+                ->color('info'),
+            Stat::make('Opname Menunggu', StockOpname::where('status', StockOpname::STATUS_DRAFT)->count())
+                ->description('Opname stok yang masih draft')
                 ->color('info'),
             Stat::make('Mutasi Hari Ini', StockMovement::whereDate('date', today())->count())
                 ->description('Jumlah mutasi stok hari ini')
