@@ -78,6 +78,9 @@ class AccountingSeeder extends Seeder
         $entry = \App\Models\JournalEntry::firstOrCreate(
             ['reference_number' => 'MODAL-AWAL'],
             [
+                // Nomor diisi eksplisit karena DatabaseSeeder memakai
+                // WithoutModelEvents sehingga event creating model tidak jalan.
+                'number' => \App\Models\JournalEntry::generateNumber(\App\Models\JournalEntry::DOCUMENT_PREFIX),
                 'date' => today(),
                 'description' => 'Setoran modal awal pemilik',
                 'reference_type' => 'Modal',
