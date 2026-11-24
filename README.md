@@ -47,7 +47,7 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 8 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 9 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
@@ -68,6 +68,11 @@ stok, dan retur pembelian yang disetujui mengurangi stok.
 Hari 8 membangun modul Inventaris bagian kedua: opname stok untuk menyesuaikan
 stok sistem ke hasil hitung fisik, dan peringatan stok minimum yang menampilkan
 produk menipis atau minus di satu tempat.
+Hari 9 membangun modul Akuntansi bagian pertama: bagan akun standar perusahaan
+dagang (29 akun: aset, kewajiban, ekuitas, pendapatan, beban), jurnal umum
+dengan validasi debit sama dengan kredit, posting jurnal yang mengunci jurnal,
+serta buku besar dan neraca saldo yang dihitung dari jurnal yang sudah
+diposting saja.
 Modul lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
@@ -250,6 +255,56 @@ berdasarkan gudang (`warehouse_id`) dan status (`status`), lalu
 `GET /api/v1/stok/opname/{id}` menampilkan satu opname beserta itemnya.
 Endpoint `GET /api/v1/stok/peringatan` menampilkan produk yang stoknya sudah
 sampai batas minimum, bisa disaring berdasarkan gudang dan difilter `minus`.
+
+## Modul Akuntansi
+
+Menu Akuntansi di panel admin berisi Bagan Akun dan Jurnal Umum.
+Cara kerja bisnisnya mengikuti pembukuan berpasangan: setiap transaksi dicatat
+sebagai jurnal dengan total debit sama dengan total kredit, dan saldo tiap akun
+dihitung dari jurnal yang sudah diposting saja; jurnal yang masih draft belum
+memengaruhi saldo apa pun.
+
+Bagan akun berisi 29 akun standar perusahaan dagang, disusun mengikuti pola
+Aureus ERP: 1xxx aset (Kas, Bank, Piutang Usaha, Persediaan Barang, Aset
+Tetap), 2xxx kewajiban (Hutang Usaha, Hutang Gaji, Hutang PPN Keluaran), 3xxx
+ekuitas (Modal Pemilik, Laba Ditahan, Prive Pemilik), 4xxx pendapatan
+(Pendapatan Penjualan, Pendapatan Jasa, Pendapatan Lain-lain), dan 5xxx beban
+(Beban Pokok Penjualan, Beban Gaji, Beban Sewa, Beban Listrik dan Air, Beban
+Transportasi, Beban Perlengkapan Kantor, Beban Penyusutan, Beban Lain-lain).
+Akun bisa punya akun induk, misalnya Kas Kecil di bawah Kas; akun induk hanya
+pengelompok dan jurnal dicatat di akun anaknya. Saldo normal terisi otomatis
+dari jenis akun: aset dan beban bersaldo normal debit, kewajiban, ekuitas, dan
+pendapatan bersaldo normal kredit. Seeder juga membuat satu jurnal contoh yang
+sudah diposting: setoran modal awal pemilik Rp10.000.000 ke Kas di Tangan.
+
+Jurnal umum punya nomor otomatis (`JRN-YYYYMM-0001`), tanggal, keterangan,
+jenis dan nomor referensi (misalnya nomor invoice atau purchase order yang
+dicatat), serta baris-baris akun dengan debit atau kredit. Satu baris hanya
+boleh berisi debit atau kredit, tidak keduanya, dan formulir menolak jurnal
+yang total debitnya tidak sama dengan total kredit. Dari tabel jurnal, tombol
+Posting hanya muncul untuk jurnal yang masih draft dan pengguna yang punya izin
+`posting jurnal`; saat diposting, jurnal dicatat siapa yang memposting dan
+kapan, lalu terkunci dan tidak bisa diubah atau dibatalkan lagi. Tombol
+Batalkan hanya muncul untuk jurnal yang masih draft dan pengguna yang punya
+izin `ubah akuntansi`. Jurnal yang sudah dibatalkan juga tidak bisa diposting.
+
+Buku besar menampilkan saldo berjalan satu akun: saldo awal, tiap baris jurnal
+yang sudah diposting dalam rentang tanggal, dan saldo akhir. Neraca saldo
+menampilkan semua akun aktif beserta total debit dan kreditnya; bila total
+debit sama dengan total kredit, jurnal tercatat dengan benar.
+
+Endpoint `GET /api/v1/akuntansi/akun` menampilkan daftar akun untuk website
+lain, bisa disaring berdasarkan jenis (`type`: aset, kewajiban, ekuitas,
+pendapatan, beban) dan dicari berdasarkan kode atau nama (`search`), lalu
+`GET /api/v1/akuntansi/akun/{id}` menampilkan satu akun beserta saldonya.
+Endpoint `GET /api/v1/akuntansi/jurnal` menampilkan daftar jurnal, bisa
+disaring berdasarkan status (`status`) dan dicari berdasarkan nomor atau
+keterangan (`search`), lalu `GET /api/v1/akuntansi/jurnal/{id}` menampilkan
+satu jurnal beserta baris dan akunnya. Endpoint
+`GET /api/v1/akuntansi/buku-besar/{id_akun}` menampilkan buku besar akun itu,
+bisa dibatasi rentang tanggal (`from` dan `to`). Endpoint
+`GET /api/v1/akuntansi/neraca-saldo` menampilkan neraca saldo beserta total
+debit, total kredit, dan penanda seimbang atau tidak.
 
 ## Pengguna, peran, dan log aktivitas
 
