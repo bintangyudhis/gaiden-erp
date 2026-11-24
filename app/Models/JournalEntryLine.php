@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\LogsActivity;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class JournalEntryLine extends Model
+{
+    use HasFactory;
+    use LogsActivity;
+
+    protected $fillable = [
+        'journal_entry_id',
+        'account_id',
+        'debit',
+        'credit',
+        'description',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'debit' => 'decimal:2',
+            'credit' => 'decimal:2',
+        ];
+    }
+
+    public function journalEntry(): BelongsTo
+    {
+        return $this->belongsTo(JournalEntry::class);
+    }
+
+    public function account(): BelongsTo
+    {
+        return $this->belongsTo(Account::class);
+    }
+
+    /** Satu baris hanya boleh berisi debit atau kredit, tidak keduanya. */
+    public function isDebit(): bool
+    {
+        return (float) $this->debit > 0;
+    }
+}
