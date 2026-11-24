@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AccountingController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\MasterDataController;
 use App\Http\Controllers\Api\V1\PurchaseController;
@@ -23,4 +24,10 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/stok/opname', [InventoryController::class, 'opnames']);
     Route::get('/stok/opname/{opname}', [InventoryController::class, 'opname']);
     Route::get('/stok/peringatan', [InventoryController::class, 'alerts']);
+    Route::get('/akuntansi/akun', [AccountingController::class, 'accounts']);
+    Route::get('/akuntansi/akun/{account}', [AccountingController::class, 'account']);
+    Route::get('/akuntansi/jurnal', [AccountingController::class, 'journalEntries']);
+    Route::get('/akuntansi/jurnal/{journalEntry}', [AccountingController::class, 'journalEntry']);
+    Route::get('/akuntansi/buku-besar/{account}', [AccountingController::class, 'ledger']);
+    Route::get('/akuntansi/neraca-saldo', [AccountingController::class, 'trialBalance']);
 });
