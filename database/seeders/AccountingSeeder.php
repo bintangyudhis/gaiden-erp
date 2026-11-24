@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Account;
+use App\Models\JournalEntry;
 use Illuminate\Database\Seeder;
 
 class AccountingSeeder extends Seeder
@@ -75,16 +76,16 @@ class AccountingSeeder extends Seeder
             return;
         }
 
-        $entry = \App\Models\JournalEntry::firstOrCreate(
+        $entry = JournalEntry::firstOrCreate(
             ['reference_number' => 'MODAL-AWAL'],
             [
                 // Nomor diisi eksplisit karena DatabaseSeeder memakai
                 // WithoutModelEvents sehingga event creating model tidak jalan.
-                'number' => \App\Models\JournalEntry::generateNumber(\App\Models\JournalEntry::DOCUMENT_PREFIX),
+                'number' => JournalEntry::generateNumber(JournalEntry::DOCUMENT_PREFIX),
                 'date' => today(),
                 'description' => 'Setoran modal awal pemilik',
                 'reference_type' => 'Modal',
-                'status' => \App\Models\JournalEntry::STATUS_DRAFT,
+                'status' => JournalEntry::STATUS_DRAFT,
             ],
         );
 
