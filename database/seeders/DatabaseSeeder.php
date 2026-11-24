@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             SalesSeeder::class,
             PurchaseSeeder::class,
             InventorySeeder::class,
+            AccountingSeeder::class,
         ]);
     }
 }
