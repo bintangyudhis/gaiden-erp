@@ -55,6 +55,10 @@ class AccountingSeeder extends Seeder
                 ? Account::where('code', $parentCode)->first()?->id
                 : null;
 
+            // Saldo normal diisi eksplisit karena DatabaseSeeder memakai
+            // WithoutModelEvents sehingga event creating model tidak jalan.
+            $data['normal_balance'] = Account::TYPES[$data['type']];
+
             Account::firstOrCreate(['code' => $data['code']], $data);
         }
 
