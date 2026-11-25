@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\CompanySettings;
 use App\Models\CompanySetting;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
@@ -46,7 +47,7 @@ class CompanySettingsPageTest extends TestCase
 
         $this->actingAs($admin);
 
-        Livewire::test(\App\Filament\Pages\CompanySettings::class)
+        Livewire::test(CompanySettings::class)
             ->set('data.nama_perusahaan', 'PT Maju Bersama')
             ->set('data.tarif_ppn', 11)
             ->call('save')
