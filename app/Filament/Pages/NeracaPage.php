@@ -24,6 +24,8 @@ class NeracaPage extends Page
 
     protected static ?string $title = 'Neraca';
 
+    protected static ?string $slug = 'neraca';
+
     public ?array $data = [];
 
     public ?array $laporan = null;

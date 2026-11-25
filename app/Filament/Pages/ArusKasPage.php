@@ -24,6 +24,8 @@ class ArusKasPage extends Page
 
     protected static ?string $title = 'Laporan Arus Kas';
 
+    protected static ?string $slug = 'arus-kas';
+
     public ?array $data = [];
 
     public ?array $laporan = null;

@@ -24,6 +24,8 @@ class LabaRugiPage extends Page
 
     protected static ?string $title = 'Laporan Laba Rugi';
 
+    protected static ?string $slug = 'laba-rugi';
+
     public ?array $data = [];
 
     public ?array $laporan = null;
