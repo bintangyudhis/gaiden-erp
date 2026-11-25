@@ -293,6 +293,21 @@ yang sudah diposting dalam rentang tanggal, dan saldo akhir. Neraca saldo
 menampilkan semua akun aktif beserta total debit dan kreditnya; bila total
 debit sama dengan total kredit, jurnal tercatat dengan benar.
 
+Laporan keuangan dihitung dari jurnal yang sudah diposting saja dan tersedia
+di menu Akuntansi sebagai tiga halaman: Neraca, Laba Rugi, dan Arus Kas.
+Neraca menampilkan aset lawan kewajiban ditambah ekuitas dan laba berjalan
+sampai tanggal yang dipilih, lengkap dengan penanda seimbang atau tidak.
+Laporan Laba Rugi menampilkan pendapatan dan beban dalam satu periode beserta
+laba atau rugi bersihnya. Laporan Arus Kas menampilkan mutasi akun kas dan
+bank (kode 11xx dan 12xx) yang dikelompokkan jadi aktivitas operasi,
+investasi, dan pendanaan menurut lawan terbesar tiap jurnal: lawan berupa
+aset tetap berarti investasi, lawan berupa ekuitas berarti pendanaan,
+sisanya operasi. Pindah kas antar akun kas sendiri tidak dihitung karena
+total kas tidak berubah. Saldo akhir laporan dicocokkan dengan saldo akun
+kas dan bank, dan halaman menandai bila keduanya tidak cocok. Ketiga
+halaman bisa disaring tanggal atau periodenya dan hanya bisa dibuka pengguna
+yang punya izin `lihat akuntansi`.
+
 Endpoint `GET /api/v1/akuntansi/akun` menampilkan daftar akun untuk website
 lain, bisa disaring berdasarkan jenis (`type`: aset, kewajiban, ekuitas,
 pendapatan, beban) dan dicari berdasarkan kode atau nama (`search`), lalu
