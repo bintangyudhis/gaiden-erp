@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\JournalEntry;
+use App\Services\FinancialReportService;
 use App\Services\LedgerService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -90,5 +91,20 @@ class AccountingController extends Controller
             'rows' => LedgerService::trialBalance()->values(),
             'totals' => LedgerService::trialBalanceTotals(),
         ]);
+    }
+
+    public function neraca(Request $request): JsonResponse
+    {
+        return response()->json(FinancialReportService::neraca($request->date('date')));
+    }
+
+    public function labaRugi(Request $request): JsonResponse
+    {
+        return response()->json(FinancialReportService::labaRugi($request->date('from'), $request->date('to')));
+    }
+
+    public function arusKas(Request $request): JsonResponse
+    {
+        return response()->json(FinancialReportService::arusKas($request->date('from'), $request->date('to')));
     }
 }
