@@ -56,7 +56,8 @@ class NeracaPage extends Page
                     ->native(false)
                     ->live()
                     ->afterStateUpdated(fn () => $this->hitung()),
-            ]);
+            ])
+            ->statePath('data');
     }
 
     public function content(Schema $schema): Schema
