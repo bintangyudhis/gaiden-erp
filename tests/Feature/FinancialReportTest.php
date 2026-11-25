@@ -144,4 +144,48 @@ class FinancialReportTest extends TestCase
         $this->assertSame(0.0, $laporan['total_pendapatan']);
         $this->assertSame(0.0, $laporan['laba_bersih']);
     }
+
+    public function test_arus_kas_mengelompokkan_operasi_investasi_pendanaan(): void
+    {
+        $this->setoranModal();
+
+        $this->buatJurnalDiposting([
+            ['account_id' => $this->kas->id, 'debit' => 500000, 'credit' => 0],
+            ['account_id' => $this->pendapatan->id, 'debit' => 0, 'credit' => 500000],
+        ]);
+
+        $this->buatJurnalDiposting([
+            ['account_id' => $this->peralatan->id, 'debit' => 800000, 'credit' => 0],
+            ['account_id' => $this->kas->id, 'debit' => 0, 'credit' => 800000],
+        ]);
+
+        $laporan = FinancialReportService::arusKas(today()->copy()->startOfMonth(), today());
+
+        $this->assertSame(0.0, $laporan['saldo_awal']);
+        $this->assertSame(500000.0, $laporan['total_operasi']);
+        $this->assertSame(-800000.0, $laporan['total_investasi']);
+        $this->assertSame(2000000.0, $laporan['total_pendanaan']);
+        $this->assertSame(1700000.0, $laporan['arus_bersih']);
+        $this->assertSame(1700000.0, $laporan['saldo_akhir']);
+        $this->assertSame(1700000.0, $laporan['saldo_akhir_akun']);
+        $this->assertTrue($laporan['cocok']);
+    }
+
+    public function test_arus_kas_mengabaikan_pindah_kas_internal(): void
+    {
+        $this->setoranModal();
+
+        $this->buatJurnalDiposting([
+            ['account_id' => $this->bank->id, 'debit' => 300000, 'credit' => 0],
+            ['account_id' => $this->kas->id, 'debit' => 0, 'credit' => 300000],
+        ]);
+
+        $laporan = FinancialReportService::arusKas(today()->copy()->startOfMonth(), today());
+
+        $this->assertSame(0.0, $laporan['total_operasi']);
+        $this->assertSame(0.0, $laporan['total_investasi']);
+        $this->assertSame(2000000.0, $laporan['total_pendanaan']);
+        $this->assertSame(2000000.0, $laporan['saldo_akhir']);
+        $this->assertTrue($laporan['cocok']);
+    }
 }
