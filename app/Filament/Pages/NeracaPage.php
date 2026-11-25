@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Services\FinancialReportService;
+use BackedEnum;
+use Carbon\Carbon;
+use Filament\Forms\Components\DatePicker;
+use Filament\Pages\Page;
+use Filament\Schemas\Components\Html;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use UnitEnum;
+
+class NeracaPage extends Page
+{
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedScale;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Akuntansi';
+
+    protected static ?int $navigationSort = 63;
+
+    protected static ?string $navigationLabel = 'Neraca';
+
+    protected static ?string $title = 'Neraca';
+
+    public ?array $data = [];
+
+    public ?array $laporan = null;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can('lihat akuntansi') ?? false;
+    }
+
+    public function mount(): void
+    {
+        $this->form->fill([
+            'per_tanggal' => today()->toDateString(),
+        ]);
+
+        $this->hitung();
+    }
+
+    public function form(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                DatePicker::make('per_tanggal')
+                    ->label('Per Tanggal')
+                    ->required()
+                    ->native(false)
+                    ->live()
+                    ->afterStateUpdated(fn () => $this->hitung()),
+            ]);
+    }
+
+    public function content(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                Html::make(fn () => view('filament.pages.laporan-neraca', [
+                    'laporan' => $this->laporan,
+                ])->render()),
+            ]);
+    }
+
+    public function hitung(): void
+    {
+        $data = $this->form->getState();
+
+        $this->laporan = FinancialReportService::neraca(
+            isset($data['per_tanggal']) ? Carbon::parse($data['per_tanggal']) : today()
+        );
+    }
+}
