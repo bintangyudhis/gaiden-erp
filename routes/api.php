@@ -30,4 +30,7 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/akuntansi/jurnal/{journalEntry}', [AccountingController::class, 'journalEntry']);
     Route::get('/akuntansi/buku-besar/{account}', [AccountingController::class, 'ledger']);
     Route::get('/akuntansi/neraca-saldo', [AccountingController::class, 'trialBalance']);
+    Route::get('/akuntansi/laporan/neraca', [AccountingController::class, 'neraca']);
+    Route::get('/akuntansi/laporan/laba-rugi', [AccountingController::class, 'labaRugi']);
+    Route::get('/akuntansi/laporan/arus-kas', [AccountingController::class, 'arusKas']);
 });
