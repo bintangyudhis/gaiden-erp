@@ -7,6 +7,8 @@ use BackedEnum;
 use Carbon\Carbon;
 use Filament\Forms\Components\DatePicker;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\EmbeddedSchema;
+use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Html;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -68,6 +70,8 @@ class ArusKasPage extends Page
     {
         return $schema
             ->components([
+                Form::make([EmbeddedSchema::make('form')])
+                    ->id('filter-laporan'),
                 Html::make(fn () => view('filament.pages.laporan-arus-kas', [
                     'laporan' => $this->laporan,
                 ])->render()),
@@ -76,11 +80,9 @@ class ArusKasPage extends Page
 
     public function hitung(): void
     {
-        $data = $this->form->getState();
+        $dari = $this->data['dari_tanggal'] ?? today()->copy()->startOfMonth()->toDateString();
+        $sampai = $this->data['sampai_tanggal'] ?? today()->toDateString();
 
-        $this->laporan = FinancialReportService::arusKas(
-            isset($data['dari_tanggal']) ? Carbon::parse($data['dari_tanggal']) : today()->copy()->startOfMonth(),
-            isset($data['sampai_tanggal']) ? Carbon::parse($data['sampai_tanggal']) : today()
-        );
+        $this->laporan = FinancialReportService::arusKas(Carbon::parse($dari), Carbon::parse($sampai));
     }
 }
