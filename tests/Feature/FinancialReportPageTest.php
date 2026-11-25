@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\NeracaPage;
 use App\Models\Account;
 use App\Models\JournalEntry;
 use App\Models\JournalEntryLine;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class FinancialReportPageTest extends TestCase
@@ -70,6 +72,34 @@ class FinancialReportPageTest extends TestCase
             ->assertSee('Total Aset')
             ->assertSee('2.000.000')
             ->assertSee('Neraca seimbang');
+    }
+
+    public function test_filter_tanggal_neraca_mengubah_laporan(): void
+    {
+        $kas = Account::create(['code' => '1102', 'name' => 'Kas di Tangan', 'type' => Account::TYPE_ASSET]);
+        $modal = Account::create(['code' => '3100', 'name' => 'Modal Pemilik', 'type' => Account::TYPE_EQUITY]);
+
+        $jurnal = JournalEntry::create([
+            'date' => today(),
+            'description' => 'Setoran modal',
+            'status' => JournalEntry::STATUS_DRAFT,
+        ]);
+
+        JournalEntryLine::create(['journal_entry_id' => $jurnal->id, 'account_id' => $kas->id, 'debit' => 2000000, 'credit' => 0]);
+        JournalEntryLine::create(['journal_entry_id' => $jurnal->id, 'account_id' => $modal->id, 'debit' => 0, 'credit' => 2000000]);
+
+        $jurnal->post();
+
+        $manajer = $this->buatPengguna('Manajer');
+
+        $this->actingAs($manajer);
+
+        Livewire::test(NeracaPage::class)
+            ->assertSee('2.000.000')
+            ->set('data.per_tanggal', today()->copy()->subDay()->toDateString())
+            ->assertDontSee('2.000.000')
+            ->set('data.per_tanggal', today()->toDateString())
+            ->assertSee('2.000.000');
     }
 
     public function test_halaman_laba_rugi_menampilkan_laba_bersih(): void
