@@ -73,6 +73,12 @@ dagang (29 akun: aset, kewajiban, ekuitas, pendapatan, beban), jurnal umum
 dengan validasi debit sama dengan kredit, posting jurnal yang mengunci jurnal,
 serta buku besar dan neraca saldo yang dihitung dari jurnal yang sudah
 diposting saja.
+Hari 10 membangun modul Akuntansi bagian kedua: laporan keuangan dari jurnal
+yang sudah diposting, yaitu neraca dengan penanda seimbang, laba rugi per
+periode, dan arus kas operasi, investasi, dan pendanaan dengan pencocokan
+saldo akhir ke saldo akun kas dan bank, ketiganya tersedia di panel admin
+dan lewat API. Hari ini juga memperbaiki halaman Pengaturan Perusahaan yang
+tampil kosong karena formulirnya tidak disematkan di konten halaman.
 Modul lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
