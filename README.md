@@ -319,7 +319,15 @@ satu jurnal beserta baris dan akunnya. Endpoint
 `GET /api/v1/akuntansi/buku-besar/{id_akun}` menampilkan buku besar akun itu,
 bisa dibatasi rentang tanggal (`from` dan `to`). Endpoint
 `GET /api/v1/akuntansi/neraca-saldo` menampilkan neraca saldo beserta total
-debit, total kredit, dan penanda seimbang atau tidak.
+debit, total kredit, dan penanda seimbang atau tidak. Tiga endpoint laporan:
+`GET /api/v1/akuntansi/laporan/neraca` menerima tanggal (`date`) dan
+menampilkan aset, kewajiban, ekuitas, laba berjalan, dan penanda seimbang;
+`GET /api/v1/akuntansi/laporan/laba-rugi` menerima periode (`from` dan `to`)
+dan menampilkan pendapatan, beban, dan laba bersih;
+`GET /api/v1/akuntansi/laporan/arus-kas` menerima periode yang sama dan
+menampilkan saldo awal, arus operasi, investasi, pendanaan, arus bersih,
+saldo akhir, dan penanda cocok dengan saldo akun kas dan bank. Semua endpoint
+laporan membutuhkan token Sanctum.
 
 ## Pengguna, peran, dan log aktivitas
 
