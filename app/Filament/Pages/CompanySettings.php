@@ -10,6 +10,9 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\EmbeddedSchema;
+use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -93,6 +96,24 @@ class CompanySettings extends Page
                     ]),
             ])
             ->statePath('data');
+    }
+
+    /**
+     * Di Filament 5 tampilan halaman hanya merender skema konten,
+     * jadi formulir harus disematkan di sini supaya tampil. Tanpa
+     * ini halaman pengaturan tampil kosong.
+     */
+    public function content(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                Form::make([EmbeddedSchema::make('form')])
+                    ->id('form')
+                    ->livewireSubmitHandler('save')
+                    ->footer([
+                        Actions::make($this->getFormActions()),
+                    ]),
+            ]);
     }
 
     protected function getFormActions(): array
