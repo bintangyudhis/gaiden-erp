@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AccountingController;
+use App\Http\Controllers\Api\V1\CrmController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\MasterDataController;
 use App\Http\Controllers\Api\V1\PurchaseController;
@@ -33,4 +34,13 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/akuntansi/laporan/neraca', [AccountingController::class, 'neraca']);
     Route::get('/akuntansi/laporan/laba-rugi', [AccountingController::class, 'labaRugi']);
     Route::get('/akuntansi/laporan/arus-kas', [AccountingController::class, 'arusKas']);
+    Route::get('/crm/tahap', [CrmController::class, 'stages']);
+    Route::get('/crm/leads', [CrmController::class, 'leads']);
+    Route::post('/crm/leads', [CrmController::class, 'storeLead']);
+    Route::get('/crm/leads/{lead}', [CrmController::class, 'lead']);
+    Route::put('/crm/leads/{lead}', [CrmController::class, 'updateLead']);
+    Route::get('/crm/leads/{lead}/aktivitas', [CrmController::class, 'activities']);
+    Route::post('/crm/leads/{lead}/aktivitas', [CrmController::class, 'storeActivity']);
+    Route::post('/crm/leads/{lead}/konversi', [CrmController::class, 'convert']);
+    Route::post('/crm/aktivitas/{activity}/selesai', [CrmController::class, 'completeActivity']);
 });
