@@ -47,7 +47,7 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 9 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 11 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
@@ -79,6 +79,12 @@ periode, dan arus kas operasi, investasi, dan pendanaan dengan pencocokan
 saldo akhir ke saldo akun kas dan bank, ketiganya tersedia di panel admin
 dan lewat API. Hari ini juga memperbaiki halaman Pengaturan Perusahaan yang
 tampil kosong karena formulirnya tidak disematkan di konten halaman.
+Hari 11 membangun modul CRM mengikuti Aureus ERP: lead dengan pipeline enam
+tahap (Baru, Dihubungi, Kualifikasi, Penawaran, Menang, Kalah), tindak lanjut
+(telepon, email, pertemuan, WhatsApp, catatan) dengan penanda lewat tenggat,
+alasan kalah yang wajib diisi saat lead kalah, dan konversi lead menjadi
+pelanggan yang membuat kontak baru, memindahkan lead ke tahap Menang, dan
+mencatat aktivitasnya, ketiganya tersedia di panel admin dan lewat API.
 Modul lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
