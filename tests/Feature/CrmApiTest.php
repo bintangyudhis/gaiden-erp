@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Lead;
 use App\Models\LeadActivity;
 use App\Models\LeadStage;
-use App\Models\LostReason;
 use App\Models\User;
 use Database\Seeders\CrmSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
