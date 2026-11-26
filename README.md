@@ -335,6 +335,49 @@ menampilkan saldo awal, arus operasi, investasi, pendanaan, arus bersih,
 saldo akhir, dan penanda cocok dengan saldo akun kas dan bank. Semua endpoint
 laporan membutuhkan token Sanctum.
 
+## Modul CRM
+
+Menu CRM di panel admin berisi Lead, Tindak Lanjut, Tahap Lead, dan Alasan
+Kalah. Cara kerja bisnisnya mengikuti alur jualan biasa: calon pelanggan
+masuk sebagai lead, dihubungi dan dinilai lewat tindak lanjut, lalu dipindah
+dari satu tahap ke tahap berikutnya sampai menang atau kalah. Lead yang menang
+dikonversi menjadi pelanggan dan bisa langsung dibuatkan penawaran di modul
+Penjualan.
+
+Lead punya nama, perusahaan, email, telepon, sumber (website, referensi,
+pameran, telepon, media sosial, lainnya), nilai estimasi, probabilitas,
+perkiraan tanggal penutupan, penanggung jawab, dan catatan. Tahap pipeline
+bawaan mengikuti Aureus ERP: Baru, Dihubungi, Kualifikasi, Penawaran, Menang,
+dan Kalah. Tahap Menang dan Kalah bersifat final: lead yang menang tidak bisa
+kembali ke tahap aktif, dan lead yang kalah tidak bisa dikonversi. Pindah ke
+tahap Kalah wajib memilih alasan kalah (harga terlalu tinggi, memilih
+pesaing, tidak ada anggaran, tidak ada respons, kebutuhan berubah).
+
+Tindak lanjut mencatat tiap interaksi dengan lead: telepon, email, pertemuan,
+WhatsApp, atau catatan, lengkap dengan perihal, keterangan, dan tenggat.
+Tindak lanjut yang belum selesai dan sudah lewat tenggatnya ditandai lewat
+tenggat di tabel. Dari tabel lead, tombol Konversi ke Pelanggan hanya muncul
+untuk lead yang belum dikonversi, belum kalah, dan pengguna yang punya izin
+`konversi lead`; saat dikonversi, ERP membuat kontak pelanggan baru dengan
+kode `PLG-0001` dan seterusnya, menghubungkan lead ke kontak itu, memindahkan
+lead ke tahap Menang, dan mencatat aktivitas konversinya.
+
+Endpoint `GET /api/v1/crm/tahap` menampilkan daftar tahap beserta jumlah
+lead di tiap tahap. Endpoint `GET /api/v1/crm/leads` menampilkan daftar
+lead, bisa disaring berdasarkan tahap (`lead_stage_id`), sumber (`source`),
+dan penanggung jawab (`assigned_to_id`), serta dicari berdasarkan nama,
+perusahaan, atau email (`search`). Endpoint `POST /api/v1/crm/leads`
+membuat lead baru (tahap diisi otomatis ke tahap bawaan bila tidak diisi),
+`GET /api/v1/crm/leads/{id}` menampilkan satu lead beserta tahap,
+aktivitas, dan kontaknya, dan `PUT /api/v1/crm/leads/{id}` mengubah lead;
+pindah ke tahap kalah lewat endpoint ini wajib menyertakan alasan kalah
+(`lost_reason_id`). Endpoint `GET /api/v1/crm/leads/{id}/aktivitas`
+menampilkan tindak lanjut lead itu (bisa disaring yang belum selesai dengan
+`belum_selesai=1`), `POST /api/v1/crm/leads/{id}/aktivitas` menambah tindak
+lanjut, `POST /api/v1/crm/aktivitas/{id}/selesai` menandai satu tindak lanjut
+selesai, dan `POST /api/v1/crm/leads/{id}/konversi` mengonversi lead menjadi
+pelanggan. Semua endpoint CRM membutuhkan token Sanctum.
+
 ## Pengguna, peran, dan log aktivitas
 
 Setiap pengguna masuk dengan email dan kata sandi, lalu hanya membuka menu yang
