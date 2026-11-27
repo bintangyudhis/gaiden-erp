@@ -40,7 +40,7 @@ class PurchaseApiTest extends TestCase
     public function test_api_daftar_purchase_order_dengan_token(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatPurchaseOrder('PO-202611-0001', PurchaseOrder::STATUS_APPROVED);
         $this->buatPurchaseOrder('PO-202611-0002', PurchaseOrder::STATUS_SENT);
@@ -55,7 +55,7 @@ class PurchaseApiTest extends TestCase
     public function test_api_daftar_purchase_order_bisa_difilter_status(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatPurchaseOrder('PO-202611-0001', PurchaseOrder::STATUS_APPROVED);
         $this->buatPurchaseOrder('PO-202611-0002', PurchaseOrder::STATUS_SENT);
@@ -70,7 +70,7 @@ class PurchaseApiTest extends TestCase
     public function test_api_daftar_purchase_order_bisa_dicari_nomor(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatPurchaseOrder('PO-202611-0001', PurchaseOrder::STATUS_APPROVED);
         $this->buatPurchaseOrder('PO-202611-0002', PurchaseOrder::STATUS_SENT);

@@ -24,7 +24,7 @@ class MasterDataApiTest extends TestCase
     public function test_api_daftar_produk_dengan_token(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $category = ProductCategory::create(['code' => 'KTG-001', 'name' => 'Elektronik', 'is_active' => true]);
         $unit = Unit::create(['code' => 'PCS', 'name' => 'Buah', 'symbol' => 'pcs', 'is_active' => true]);
@@ -57,7 +57,7 @@ class MasterDataApiTest extends TestCase
     public function test_api_daftar_kontak_bisa_difilter_jenis(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         Contact::create(['type' => Contact::TYPE_CUSTOMER, 'code' => 'PLG-001', 'name' => 'Toko Sinar Jaya', 'is_active' => true]);
         Contact::create(['type' => Contact::TYPE_SUPPLIER, 'code' => 'PMS-001', 'name' => 'PT Sumber Elektronik', 'is_active' => true]);

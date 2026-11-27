@@ -71,7 +71,7 @@ class InventoryOpnameApiTest extends TestCase
 
     public function test_api_daftar_opname_dengan_token(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['*']);
 
         $this->buatOpname(StockOpname::STATUS_DRAFT);
         $this->buatOpname(StockOpname::STATUS_CANCELLED);
@@ -90,7 +90,7 @@ class InventoryOpnameApiTest extends TestCase
 
     public function test_api_detail_opname_memuat_item(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['*']);
 
         $opname = $this->buatOpname();
 
@@ -105,7 +105,7 @@ class InventoryOpnameApiTest extends TestCase
 
     public function test_api_daftar_peringatan_hanya_stok_menipis(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['*']);
 
         StockService::increase($this->kabel, $this->utama, 3);
         StockService::increase($this->kertas, $this->utama, 50);
@@ -122,7 +122,7 @@ class InventoryOpnameApiTest extends TestCase
 
     public function test_api_peringatan_filter_minus(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['*']);
 
         StockService::increase($this->kabel, $this->utama, 3);
         Stock::where('product_id', $this->kabel->id)->update(['min_quantity' => 10, 'quantity' => -2]);

@@ -50,7 +50,7 @@ class InventoryApiTest extends TestCase
 
     public function test_api_daftar_stok_dengan_token(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['*']);
 
         StockService::increase($this->kabel, $this->utama, 20);
         StockService::increase($this->kertas, $this->utama, 10);
@@ -66,7 +66,7 @@ class InventoryApiTest extends TestCase
 
     public function test_api_daftar_stok_bisa_dicari_nama_produk(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['*']);
 
         StockService::increase($this->kabel, $this->utama, 20);
         StockService::increase($this->kertas, $this->utama, 10);
@@ -80,7 +80,7 @@ class InventoryApiTest extends TestCase
 
     public function test_api_daftar_stok_bisa_difilter_menipis(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['*']);
 
         StockService::increase($this->kabel, $this->utama, 20);
         StockService::increase($this->kertas, $this->utama, 10);
@@ -95,7 +95,7 @@ class InventoryApiTest extends TestCase
 
     public function test_api_daftar_mutasi_bisa_difilter_jenis(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        Sanctum::actingAs(User::factory()->create(), ['*']);
 
         StockService::increase($this->kabel, $this->utama, 20);
         StockService::decrease($this->kabel, $this->utama, 5);

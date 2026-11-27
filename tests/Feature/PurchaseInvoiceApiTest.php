@@ -40,7 +40,7 @@ class PurchaseInvoiceApiTest extends TestCase
     public function test_api_daftar_invoice_pembelian_dengan_token(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatInvoice('PIN-202611-0001', PurchaseInvoice::STATUS_PAID);
         $this->buatInvoice('PIN-202611-0002', PurchaseInvoice::STATUS_DRAFT);
@@ -55,7 +55,7 @@ class PurchaseInvoiceApiTest extends TestCase
     public function test_api_daftar_invoice_pembelian_bisa_difilter_status(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatInvoice('PIN-202611-0001', PurchaseInvoice::STATUS_PAID);
         $this->buatInvoice('PIN-202611-0002', PurchaseInvoice::STATUS_DRAFT);
@@ -70,7 +70,7 @@ class PurchaseInvoiceApiTest extends TestCase
     public function test_api_daftar_invoice_pembelian_bisa_dicari_nomor(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatInvoice('PIN-202611-0001', PurchaseInvoice::STATUS_PAID);
         $this->buatInvoice('PIN-202611-0002', PurchaseInvoice::STATUS_DRAFT);

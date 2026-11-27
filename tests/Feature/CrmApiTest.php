@@ -34,7 +34,7 @@ class CrmApiTest extends TestCase
 
     protected function sebagaiPengguna(): void
     {
-        Sanctum::actingAs($this->pengguna);
+        Sanctum::actingAs($this->pengguna, ['*']);
     }
 
     public function test_tamu_ditolak_membuka_api_crm(): void

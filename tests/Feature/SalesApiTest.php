@@ -40,7 +40,7 @@ class SalesApiTest extends TestCase
     public function test_api_daftar_invoice_dengan_token(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatInvoice('INV-202611-0001', SalesInvoice::STATUS_PAID);
         $this->buatInvoice('INV-202611-0002', SalesInvoice::STATUS_SENT);
@@ -55,7 +55,7 @@ class SalesApiTest extends TestCase
     public function test_api_daftar_invoice_bisa_difilter_status(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatInvoice('INV-202611-0001', SalesInvoice::STATUS_PAID);
         $this->buatInvoice('INV-202611-0002', SalesInvoice::STATUS_SENT);
@@ -70,7 +70,7 @@ class SalesApiTest extends TestCase
     public function test_api_daftar_invoice_bisa_dicari_nomor(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatInvoice('INV-202611-0001', SalesInvoice::STATUS_PAID);
         $this->buatInvoice('INV-202611-0002', SalesInvoice::STATUS_SENT);

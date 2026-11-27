@@ -34,7 +34,7 @@ class FinancialReportApiTest extends TestCase
 
     protected function sebagaiPengguna(): void
     {
-        Sanctum::actingAs($this->pengguna);
+        Sanctum::actingAs($this->pengguna, ['*']);
     }
 
     protected function buatJurnalDiposting(array $baris): JournalEntry

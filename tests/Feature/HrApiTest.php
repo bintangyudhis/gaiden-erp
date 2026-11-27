@@ -42,7 +42,7 @@ class HrApiTest extends TestCase
     public function test_api_daftar_karyawan_dengan_token(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatKaryawan('KRY-0001', 'Budi Santoso');
         $this->buatKaryawan('KRY-0002', 'Karyawan Nonaktif', false);
@@ -58,7 +58,7 @@ class HrApiTest extends TestCase
     public function test_api_daftar_karyawan_bisa_dicari(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        Sanctum::actingAs($user, ['*']);
 
         $this->buatKaryawan('KRY-0001', 'Budi Santoso');
         $this->buatKaryawan('KRY-0002', 'Siti Rahma');
