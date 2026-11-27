@@ -47,7 +47,7 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 11 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 12 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
@@ -85,6 +85,18 @@ tahap (Baru, Dihubungi, Kualifikasi, Penawaran, Menang, Kalah), tindak lanjut
 alasan kalah yang wajib diisi saat lead kalah, dan konversi lead menjadi
 pelanggan yang membuat kontak baru, memindahkan lead ke tahap Menang, dan
 mencatat aktivitasnya, ketiganya tersedia di panel admin dan lewat API.
+Hari 12 membangun API dan integrasi mengikuti arsitektur sistem pusat:
+manajemen Token API di panel admin (menu Pengaturan, bagian Token API) untuk
+membuat token per website dengan kemampuan per modul dan mencabutnya, token
+hanya ditampilkan sekali saat dibuat dan disimpan terhash; kemampuan token
+ditegakkan di semua endpoint API v1 (token tanpa kemampuan yang sesuai
+menjawab 403, token yang dicabut menjawab 401); batas laju 60 request per
+menit per pengguna atau alamat IP dengan header `X-RateLimit-Limit` dan
+`X-RateLimit-Remaining`; endpoint baca baru untuk absensi, cuti, dan
+penggajian, penawaran dan sales order beserta detailnya, dan detail purchase
+order; serta panduan integrasi lengkap di bagian Cara menghubungkan ke
+website lain (tabel endpoint dan kemampuan, contoh curl dan PHP, format
+respons, paginasi, filter, dan kode status).
 Modul lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
