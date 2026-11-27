@@ -440,14 +440,71 @@ instalasi pertama.
 ERP adalah sistem pusat. Website lain terhubung lewat API memakai URL API dan
 token. Agar terhubung, ERP dan website yang terhubung keduanya harus online.
 
-1. Buat token API untuk website tersebut dari panel admin (menu Pengaturan,
-   bagian API) setelah modul API selesai.
-2. Di website lain, simpan URL dasar API (contoh: `https://erp.domainmu.id/api/v1`)
-   dan tokennya sebagai environment variable, jangan ditulis di kode.
-3. Kirim request dengan header `Authorization: Bearer <token>` dan
-   `Accept: application/json`.
-4. Endpoint baca data master: `GET /api/v1/produk`, `GET /api/v1/kontak`, dan
-   `GET /api/v1/karyawan`. Endpoint tulis data menyusul bersama modul terkait.
+### 1. Buat token API
+
+Masuk ke panel admin sebagai Super Admin atau Admin, buka menu Pengaturan,
+bagian Token API, lalu tekan Buat Token. Isi nama token (mis. Toko Online),
+pilih pengguna pemilik token, dan centang kemampuan yang dibutuhkan website
+tersebut. Token hanya ditampilkan sekali saat dibuat: salin dan simpan di
+tempat aman. Token yang hilang tidak bisa dilihat lagi, buat token baru dan
+cabut token yang lama dari daftar yang sama.
+
+Kemampuan token mengikuti modul, jadi satu website hanya mendapat akses yang
+ia butuhkan. Contoh: toko online cukup `produk:baca` dan `penjualan:baca`,
+sementara aplikasi kasir mitra cukup `penjualan:baca` dan `stok:baca`.
+
+| Kemampuan | Boleh memanggil |
+| --- | --- |
+| `produk:baca` | `GET /api/v1/produk` |
+| `kontak:baca` | `GET /api/v1/kontak` |
+| `karyawan:baca` | `GET /api/v1/karyawan` |
+| `penjualan:baca` | `GET /api/v1/penjualan`, `GET /api/v1/penjualan/penawaran`, `GET /api/v1/penjualan/order`, `GET /api/v1/penjualan/order/{id}` |
+| `pembelian:baca` | `GET /api/v1/pembelian`, `GET /api/v1/pembelian/order/{id}`, `GET /api/v1/pembelian/invoice` |
+| `stok:baca` | `GET /api/v1/stok`, `GET /api/v1/stok/mutasi`, `GET /api/v1/stok/opname`, `GET /api/v1/stok/opname/{id}`, `GET /api/v1/stok/peringatan` |
+| `akuntansi:baca` | `GET /api/v1/akuntansi/akun`, `GET /api/v1/akuntansi/akun/{id}`, `GET /api/v1/akuntansi/jurnal`, `GET /api/v1/akuntansi/jurnal/{id}`, `GET /api/v1/akuntansi/buku-besar/{id}`, `GET /api/v1/akuntansi/neraca-saldo`, `GET /api/v1/akuntansi/laporan/neraca`, `GET /api/v1/akuntansi/laporan/laba-rugi`, `GET /api/v1/akuntansi/laporan/arus-kas` |
+| `crm:baca` | `GET /api/v1/crm/tahap`, `GET /api/v1/crm/leads`, `GET /api/v1/crm/leads/{id}`, `GET /api/v1/crm/leads/{id}/aktivitas` |
+| `crm:tulis` | `POST /api/v1/crm/leads`, `PUT /api/v1/crm/leads/{id}`, `POST /api/v1/crm/leads/{id}/aktivitas`, `POST /api/v1/crm/leads/{id}/konversi`, `POST /api/v1/crm/aktivitas/{id}/selesai` |
+| `hr:baca` | `GET /api/v1/hr/absensi`, `GET /api/v1/hr/cuti`, `GET /api/v1/hr/penggajian` |
+
+### 2. Panggil API dari website lain
+
+Di website lain, simpan URL dasar API (contoh: `https://erp.domainmu.id/api/v1`)
+dan tokennya sebagai environment variable, jangan ditulis di kode. Kirim
+request dengan header `Authorization: Bearer <token>` dan
+`Accept: application/json`.
+
+```bash
+curl -H "Authorization: Bearer <token>" \
+     -H "Accept: application/json" \
+     "https://erp.domainmu.id/api/v1/produk?search=kabel&per_page=10"
+```
+
+Contoh memakai PHP (Laravel) dari website lain:
+
+```php
+use Illuminate\Support\Facades\Http;
+
+$respons = Http::withToken(env('ERP_API_TOKEN'))
+    ->acceptJson()
+    ->get(env('ERP_API_URL').'/produk', ['search' => 'kabel']);
+
+$produk = $respons->json('data');
+```
+
+### 3. Format respons dan batas laju
+
+Daftar memakai paginasi Laravel: respons berisi `data` (isi halaman),
+`links`, dan `meta` (`current_page`, `last_page`, `per_page`, `total`).
+Parameter `per_page` mengatur isi halaman (bawaan 15). Filter umum:
+`search` untuk mencari, `status` untuk menyaring status dokumen, dan
+`warehouse_id`, `product_id`, `employee_id`, atau `period` sesuai endpoint.
+
+Batas laju API adalah 60 request per menit per pengguna atau alamat IP.
+Respons membawa header `X-RateLimit-Limit` dan `X-RateLimit-Remaining`;
+bila batas terlewati, API menjawab 429. Kode status lain: 401 bila token
+tidak ada atau sudah dicabut, 403 bila token tidak punya kemampuan untuk
+endpoint itu, 404 bila data tidak ditemukan, dan 422 bila isi request
+tidak lolos validasi.
 
 Selama pengerjaan, integrasi dibangun dan diuji lokal dengan `php artisan serve`
 dan token percobaan. Penyambungan ke website yang sudah online dilakukan di
