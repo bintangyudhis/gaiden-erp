@@ -27,6 +27,7 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('/penjualan/order', [SalesController::class, 'salesOrders'])->middleware('abilities:'.ApiTokenAbilities::BACA_PENJUALAN);
     Route::get('/penjualan/order/{salesOrder}', [SalesController::class, 'salesOrder'])->middleware('abilities:'.ApiTokenAbilities::BACA_PENJUALAN);
     Route::get('/pembelian', [PurchaseController::class, 'purchaseOrders'])->middleware('abilities:'.ApiTokenAbilities::BACA_PEMBELIAN);
+    Route::get('/pembelian/order/{purchaseOrder}', [PurchaseController::class, 'purchaseOrder'])->middleware('abilities:'.ApiTokenAbilities::BACA_PEMBELIAN);
     Route::get('/pembelian/invoice', [PurchaseController::class, 'invoices'])->middleware('abilities:'.ApiTokenAbilities::BACA_PEMBELIAN);
     Route::get('/stok', [InventoryController::class, 'stocks'])->middleware('abilities:'.ApiTokenAbilities::BACA_STOK);
     Route::get('/stok/mutasi', [InventoryController::class, 'movements'])->middleware('abilities:'.ApiTokenAbilities::BACA_STOK);

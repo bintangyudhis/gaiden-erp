@@ -25,6 +25,13 @@ class PurchaseController extends Controller
         return response()->json($orders);
     }
 
+    public function purchaseOrder(PurchaseOrder $purchaseOrder): JsonResponse
+    {
+        $purchaseOrder->load(['contact:id,name,code', 'warehouse:id,name', 'items.product:id,name,sku']);
+
+        return response()->json($purchaseOrder);
+    }
+
     public function invoices(Request $request): JsonResponse
     {
         $invoices = PurchaseInvoice::with(['contact:id,name,code', 'warehouse:id,name'])
