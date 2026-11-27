@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AccountingController;
 use App\Http\Controllers\Api\V1\CrmController;
+use App\Http\Controllers\Api\V1\HrController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\MasterDataController;
 use App\Http\Controllers\Api\V1\PurchaseController;
@@ -18,6 +19,9 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('/produk', [MasterDataController::class, 'products'])->middleware('abilities:'.ApiTokenAbilities::BACA_PRODUK);
     Route::get('/kontak', [MasterDataController::class, 'contacts'])->middleware('abilities:'.ApiTokenAbilities::BACA_KONTAK);
     Route::get('/karyawan', [MasterDataController::class, 'employees'])->middleware('abilities:'.ApiTokenAbilities::BACA_KARYAWAN);
+    Route::get('/hr/absensi', [HrController::class, 'attendances'])->middleware('abilities:'.ApiTokenAbilities::BACA_HR);
+    Route::get('/hr/cuti', [HrController::class, 'leaveRequests'])->middleware('abilities:'.ApiTokenAbilities::BACA_HR);
+    Route::get('/hr/penggajian', [HrController::class, 'payrolls'])->middleware('abilities:'.ApiTokenAbilities::BACA_HR);
     Route::get('/penjualan', [SalesController::class, 'invoices'])->middleware('abilities:'.ApiTokenAbilities::BACA_PENJUALAN);
     Route::get('/pembelian', [PurchaseController::class, 'purchaseOrders'])->middleware('abilities:'.ApiTokenAbilities::BACA_PEMBELIAN);
     Route::get('/pembelian/invoice', [PurchaseController::class, 'invoices'])->middleware('abilities:'.ApiTokenAbilities::BACA_PEMBELIAN);
