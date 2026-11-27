@@ -21,6 +21,7 @@ class RolePermissionSeeder extends Seeder
             'kelola peran',
             'kelola pengaturan',
             'lihat log aktivitas',
+            'kelola token api',
             'lihat hr',
             'buat hr',
             'ubah hr',
