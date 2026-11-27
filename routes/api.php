@@ -23,6 +23,9 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('/hr/cuti', [HrController::class, 'leaveRequests'])->middleware('abilities:'.ApiTokenAbilities::BACA_HR);
     Route::get('/hr/penggajian', [HrController::class, 'payrolls'])->middleware('abilities:'.ApiTokenAbilities::BACA_HR);
     Route::get('/penjualan', [SalesController::class, 'invoices'])->middleware('abilities:'.ApiTokenAbilities::BACA_PENJUALAN);
+    Route::get('/penjualan/penawaran', [SalesController::class, 'quotations'])->middleware('abilities:'.ApiTokenAbilities::BACA_PENJUALAN);
+    Route::get('/penjualan/order', [SalesController::class, 'salesOrders'])->middleware('abilities:'.ApiTokenAbilities::BACA_PENJUALAN);
+    Route::get('/penjualan/order/{salesOrder}', [SalesController::class, 'salesOrder'])->middleware('abilities:'.ApiTokenAbilities::BACA_PENJUALAN);
     Route::get('/pembelian', [PurchaseController::class, 'purchaseOrders'])->middleware('abilities:'.ApiTokenAbilities::BACA_PEMBELIAN);
     Route::get('/pembelian/invoice', [PurchaseController::class, 'invoices'])->middleware('abilities:'.ApiTokenAbilities::BACA_PEMBELIAN);
     Route::get('/stok', [InventoryController::class, 'stocks'])->middleware('abilities:'.ApiTokenAbilities::BACA_STOK);
