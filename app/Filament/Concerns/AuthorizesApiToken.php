@@ -25,4 +25,14 @@ trait AuthorizesApiToken
     {
         return auth()->user()?->can('kelola token api') ?? false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('kelola token api') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return auth()->user()?->can('kelola token api') ?? false;
+    }
 }
