@@ -20,7 +20,7 @@ class PurchaseController extends Controller
                 $query->where('number', 'like', '%'.$request->string('search').'%');
             })
             ->orderByDesc('date')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($orders);
     }
@@ -42,7 +42,7 @@ class PurchaseController extends Controller
                 $query->where('number', 'like', '%'.$request->string('search').'%');
             })
             ->orderByDesc('date')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($invoices);
     }
