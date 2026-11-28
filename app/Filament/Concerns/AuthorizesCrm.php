@@ -25,4 +25,14 @@ trait AuthorizesCrm
     {
         return auth()->user()?->can('hapus crm') ?? false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('lihat crm') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return auth()->user()?->can('hapus crm') ?? false;
+    }
 }
