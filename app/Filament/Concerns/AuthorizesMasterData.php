@@ -25,4 +25,14 @@ trait AuthorizesMasterData
     {
         return auth()->user()?->can('hapus data master') ?? false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('lihat data master') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return auth()->user()?->can('hapus data master') ?? false;
+    }
 }
