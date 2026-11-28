@@ -25,4 +25,14 @@ trait AuthorizesHr
     {
         return auth()->user()?->can('hapus hr') ?? false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('lihat hr') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return auth()->user()?->can('hapus hr') ?? false;
+    }
 }
