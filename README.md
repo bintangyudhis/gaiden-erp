@@ -47,7 +47,7 @@ Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
 | Pelanggan | Kontak, CRM, Mitra | Pelanggan, pemasok, leads, follow-up |
 | Proyek | Proyek, Blog, Website | Perencanaan proyek dan konten |
 
-Status pengerjaan: Hari 12 dari 14. Fondasi dan modul Master Data (cabang,
+Status pengerjaan: Hari 13 dari 14. Fondasi dan modul Master Data (cabang,
 gudang, satuan, kategori produk, produk, kontak) sudah selesai di hari 1. Hari
 2 menambah manajemen pengguna dan peran (Super Admin, Admin, Manajer, Staf,
 Kasir) dengan izin per modul, halaman Pengaturan Perusahaan, dan Log Aktivitas
@@ -97,6 +97,19 @@ penggajian, penawaran dan sales order beserta detailnya, dan detail purchase
 order; serta panduan integrasi lengkap di bagian Cara menghubungkan ke
 website lain (tabel endpoint dan kemampuan, contoh curl dan PHP, format
 respons, paginasi, filter, dan kode status).
+Hari 13 adalah audit menyeluruh atas semua modul. Sapuan keamanan menemukan
+dua celah dan keduanya diperbaiki hari ini: otorisasi lihat satu data dan
+hapus massal di panel admin yang sebelumnya lolos tanpa memeriksa izin peran
+(sekarang dikunci ke izin yang sama dengan lihat daftar dan hapus, termasuk
+resource pengguna, peran, log aktivitas, mutasi stok, dan peringatan stok),
+serta parameter per_page API yang sebelumnya tanpa batas (sekarang dibatasi
+maksimal 100 baris per halaman). Audit dependensi menemukan 7 advisory pada
+league/csv dan komponen Symfony 7.4, semuanya sudah diperbarui ke versi
+tambalan sehingga composer audit kini bersih. Pemeriksaan lain lolos: tidak
+ada secret di histori git, hanya .env.example yang terlacak, seluruh 46 izin
+peran terpasang, API tanpa token menjawab 401, tamu diarahkan ke halaman
+login, dan tabel panel tidak mengalami N+1 (10 produk hanya memicu satu query
+per relasi). Tes naik menjadi 283 tes dengan 857 asersi, semuanya lolos.
 Modul lain menyusul sesuai urutan rencana di bawah.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
