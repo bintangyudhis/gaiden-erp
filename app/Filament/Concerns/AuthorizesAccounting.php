@@ -25,4 +25,14 @@ trait AuthorizesAccounting
     {
         return auth()->user()?->can('hapus akuntansi') ?? false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('lihat akuntansi') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return auth()->user()?->can('hapus akuntansi') ?? false;
+    }
 }
