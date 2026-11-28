@@ -70,4 +70,14 @@ class StockMovementResource extends Resource
     {
         return false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('lihat inventaris') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
 }

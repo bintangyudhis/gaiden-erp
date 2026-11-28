@@ -75,4 +75,14 @@ class UserResource extends Resource
     {
         return auth()->user()?->can('kelola pengguna') ?? false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('lihat pengguna') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return auth()->user()?->can('kelola pengguna') ?? false;
+    }
 }

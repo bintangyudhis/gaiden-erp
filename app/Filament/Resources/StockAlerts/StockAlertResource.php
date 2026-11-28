@@ -79,6 +79,11 @@ class StockAlertResource extends Resource
         return false;
     }
 
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
+
     /**
      * Buat draf opname untuk satu baris stok, supaya selisihnya bisa
      * dihitung dan dikoreksi tanpa pindah menu.

@@ -70,4 +70,14 @@ class ActivityLogResource extends Resource
     {
         return false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('lihat log aktivitas') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
 }
