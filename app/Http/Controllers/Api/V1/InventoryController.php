@@ -30,7 +30,7 @@ class InventoryController extends Controller
                 $query->where('quantity', '<', 0);
             })
             ->orderBy('quantity')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($stocks);
     }
@@ -49,7 +49,7 @@ class InventoryController extends Controller
             })
             ->orderByDesc('date')
             ->orderByDesc('id')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($movements);
     }
@@ -68,7 +68,7 @@ class InventoryController extends Controller
             })
             ->orderByDesc('date')
             ->orderByDesc('id')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($opnames);
     }
@@ -91,7 +91,7 @@ class InventoryController extends Controller
                 $query->where('quantity', '<', 0);
             })
             ->orderBy('quantity')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($alerts);
     }
