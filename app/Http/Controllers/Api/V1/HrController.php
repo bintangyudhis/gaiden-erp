@@ -24,7 +24,7 @@ class HrController extends Controller
                 $query->where('status', $request->string('status'));
             })
             ->orderByDesc('date')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($attendances);
     }
@@ -39,7 +39,7 @@ class HrController extends Controller
                 $query->where('status', $request->string('status'));
             })
             ->orderByDesc('start_date')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($leaveRequests);
     }
@@ -57,7 +57,7 @@ class HrController extends Controller
                 $query->where('status', $request->string('status'));
             })
             ->orderByDesc('period')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($payrolls);
     }
