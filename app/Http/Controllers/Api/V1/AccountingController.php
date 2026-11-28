@@ -24,7 +24,7 @@ class AccountingController extends Controller
                 $query->where(fn ($q) => $q->where('code', 'like', $search)->orWhere('name', 'like', $search));
             })
             ->orderBy('code')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($accounts);
     }
@@ -50,7 +50,7 @@ class AccountingController extends Controller
             })
             ->orderByDesc('date')
             ->orderByDesc('id')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($entries);
     }
