@@ -20,7 +20,7 @@ class MasterDataController extends Controller
             })
             ->where('is_active', true)
             ->orderBy('name')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($products);
     }
@@ -37,7 +37,7 @@ class MasterDataController extends Controller
             })
             ->where('is_active', true)
             ->orderBy('name')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($contacts);
     }
@@ -54,7 +54,7 @@ class MasterDataController extends Controller
             })
             ->where('is_active', true)
             ->orderBy('name')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($employees);
     }
