@@ -38,7 +38,7 @@ class CrmController extends Controller
                 $query->where(fn ($q) => $q->where('name', 'like', $search)->orWhere('company', 'like', $search)->orWhere('email', 'like', $search));
             })
             ->orderByDesc('id')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($leads);
     }
@@ -114,7 +114,7 @@ class CrmController extends Controller
             ->when($request->boolean('belum_selesai'), function ($query) {
                 $query->whereNull('completed_at');
             })
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return response()->json($activities);
     }
