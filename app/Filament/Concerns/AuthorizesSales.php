@@ -25,4 +25,14 @@ trait AuthorizesSales
     {
         return auth()->user()?->can('hapus penjualan') ?? false;
     }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->can('lihat penjualan') ?? false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return auth()->user()?->can('hapus penjualan') ?? false;
+    }
 }
