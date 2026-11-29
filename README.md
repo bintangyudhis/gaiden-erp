@@ -122,6 +122,12 @@ payroll, hari 4 sampai 6 penjualan dan pembelian, hari 7 sampai 9 inventaris
 dan akuntansi, hari 10 sampai 11 CRM dan laporan, hari 12 API dan integrasi,
 hari 13 audit menyeluruh, hari 14 README final dan penutup.
 
+Yang belum dibangun dalam 14 hari ini: modul produksi (BOM dan work order),
+aset tetap, perpajakan (PPN), dan kas/bank. Keempatnya masuk daftar lanjut
+bila ERP dilanjutkan; modul yang sudah ada (master data, HR, penjualan,
+pembelian, inventaris, akuntansi, CRM, laporan, dan API) sudah lengkap dan
+teruji.
+
 ## Modul HR dan Payroll
 
 Menu HR di panel admin berisi Departemen, Jabatan, Karyawan, Absensi, Jenis
