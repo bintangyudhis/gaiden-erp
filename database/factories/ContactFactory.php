@@ -17,7 +17,7 @@ class ContactFactory extends Factory
             'code' => fake()->unique()->regexify('[A-Z]{3}-[0-9]{4}'),
             'name' => fake()->name(),
             'company' => fake()->optional()->company(),
-            'email' => fake()->optional()->unique()->safeEmail(),
+            'email' => fake()->boolean(70) ? fake()->unique()->safeEmail() : null,
             'phone' => fake()->phoneNumber(),
             'address' => fake()->address(),
             'is_active' => true,
