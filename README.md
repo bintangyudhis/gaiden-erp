@@ -465,6 +465,25 @@ Buka `http://localhost:8000/admin` dan masuk dengan akun admin dari seeder.
 Akun demo seeder memakai kata sandi `password` dan wajib diganti setelah
 instalasi pertama.
 
+## Pengembangan dan pengujian
+
+Seluruh 45 model punya factory di `database/factories/`, jadi data uji bisa
+dibuat tanpa mengisi formulir satu per satu:
+
+```php
+Product::factory()->count(10)->create();
+Employee::factory()->create(['branch_id' => $cabang->id]);
+```
+
+Jalankan tes dan periksa gaya kode sebelum commit:
+
+```bash
+php artisan test
+php vendor/bin/pint --test
+```
+
+Tes memakai database SQLite terpisah dan tidak mengubah data pengembangan.
+
 ## Cara menghubungkan ke website lain
 
 ERP adalah sistem pusat. Website lain terhubung lewat API memakai URL API dan
