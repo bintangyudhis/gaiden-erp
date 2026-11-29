@@ -109,8 +109,13 @@ tambalan sehingga composer audit kini bersih. Pemeriksaan lain lolos: tidak
 ada secret di histori git, hanya .env.example yang terlacak, seluruh 46 izin
 peran terpasang, API tanpa token menjawab 401, tamu diarahkan ke halaman
 login, dan tabel panel tidak mengalami N+1 (10 produk hanya memicu satu query
-per relasi). Tes naik menjadi 283 tes dengan 857 asersi, semuanya lolos.
-Modul lain menyusul sesuai urutan rencana di bawah.
+per relasi). Tes naik menjadi 327 tes dengan 945 asersi, semuanya lolos.
+Hari 14 menutup proyek. Factory dibuat untuk semua 45 model sehingga data uji
+bisa dibuat lewat `Model::factory()->create()` (tes factory 44 tes, 88 asersi,
+semuanya lolos). Sapuan keamanan akhir tidak menemukan temuan baru: histori
+git bersih dari secret, `composer audit` bersih, seluruh endpoint API baca
+memakai eager loading dan paginasi maksimal 100 baris, dan kelima endpoint
+tulis CRM memvalidasi input. Proyek Gaiden ERP selesai sesuai rencana 14 hari.
 
 Rencana 14 hari: hari 1 sampai 2 fondasi dan master data, hari 3 HR dan
 payroll, hari 4 sampai 6 penjualan dan pembelian, hari 7 sampai 9 inventaris
