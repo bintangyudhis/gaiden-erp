@@ -34,6 +34,34 @@ Peran dan izin mengatur modul apa saja yang boleh dibuka tiap pengguna. API di
 dan mengirim data ke ERP. Selama masa pengerjaan, semua dijalankan lokal dan
 tidak di-hosting. Penyambungan beneran dilakukan di tahap hosting akhir.
 
+## Tampilan
+
+Tangkapan layar panel admin dengan data demo dari seeder:
+
+Halaman masuk:
+
+![Halaman masuk Gaiden ERP](docs/screenshots/login.png)
+
+Dasbor berisi ringkasan karyawan, stok, dan aktivitas terbaru:
+
+![Dasbor Gaiden ERP](docs/screenshots/dashboard.png)
+
+Daftar produk di modul Master Data:
+
+![Daftar produk Gaiden ERP](docs/screenshots/produk.png)
+
+Daftar invoice di modul Penjualan:
+
+![Daftar invoice penjualan Gaiden ERP](docs/screenshots/penjualan.png)
+
+Laporan neraca di modul Akuntansi:
+
+![Laporan neraca Gaiden ERP](docs/screenshots/laporan.png)
+
+Daftar lead di modul CRM:
+
+![Daftar lead CRM Gaiden ERP](docs/screenshots/crm.png)
+
 ## Modul
 
 Modul mengikuti Aureus ERP, dikelompokkan seperti ini:
