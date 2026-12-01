@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Filament\Resources\BillOfMaterials\Pages;
+
+use App\Filament\Resources\BillOfMaterials\BillOfMaterialResource;
+use Filament\Resources\Pages\CreateRecord;
+
+class CreateBillOfMaterial extends CreateRecord
+{
+    protected static string $resource = BillOfMaterialResource::class;
+}

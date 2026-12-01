@@ -20,6 +20,10 @@ class StockMovement extends Model
 
     public const TYPE_OPNAME = 'opname';
 
+    public const TYPE_PRODUCTION_IN = 'produksi_masuk';
+
+    public const TYPE_PRODUCTION_OUT = 'produksi_keluar';
+
     protected $fillable = [
         'product_id',
         'warehouse_id',
@@ -62,6 +66,8 @@ class StockMovement extends Model
             self::TYPE_TRANSFER_IN => 'Pindah Masuk',
             self::TYPE_TRANSFER_OUT => 'Pindah Keluar',
             self::TYPE_OPNAME => 'Opname',
+            self::TYPE_PRODUCTION_IN => 'Produksi Masuk',
+            self::TYPE_PRODUCTION_OUT => 'Produksi Keluar',
             default => $this->type,
         };
     }

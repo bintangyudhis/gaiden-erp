@@ -103,7 +103,9 @@ class MasterDataTest extends TestCase
         $this->assertSame(2, Warehouse::count());
         $this->assertSame(4, Unit::count());
         $this->assertSame(2, ProductCategory::count());
-        $this->assertSame(2, Product::count());
+        // Empat produk: dua dari seeder data master ditambah bahan
+        // kemasan dan produk jadi paket kabel dari seeder produksi.
+        $this->assertSame(4, Product::count());
         // Tiga kontak: dua dari seeder data master ditambah satu pelanggan
         // hasil konversi lead di seeder CRM.
         $this->assertSame(3, Contact::count());
