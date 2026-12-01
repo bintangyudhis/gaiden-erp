@@ -156,6 +156,53 @@ bila ERP dilanjutkan; modul yang sudah ada (master data, HR, penjualan,
 pembelian, inventaris, akuntansi, CRM, laporan, dan API) sudah lengkap dan
 teruji.
 
+## Lanjutan: Kas/Bank, PPN, Aset Tetap, dan Produksi
+
+Di luar rencana 14 hari, keempat modul yang tertunda akhirnya dibangun
+sebagai lanjutan, mengikuti pola modul yang sudah ada (resource panel,
+izin peran, factory, dan tes fitur). Tes naik menjadi 367 tes dengan
+1066 asersi, semuanya lolos.
+
+Kas dan bank: rekening kas dan bank dihubungkan ke akun kas atau bank di
+bagan akun. Setiap transaksi masuk atau keluar dicatat lewat satu layanan
+yang sekaligus membuat dan memposting jurnal pasangannya, jadi saldo
+rekening di modul ini selalu sama dengan saldo buku besar akun
+pasangannya. Transaksi yang sudah tercatat tidak bisa diubah atau
+dihapus karena jurnalnya sudah terkunci; koreksi dilakukan dengan
+transaksi lawan. Saldo awal rekening diisi saat rekening dibuat.
+
+Laporan PPN: halaman laporan di grup Akuntansi yang membaca kolom pajak
+invoice penjualan dan pembelian yang sudah diterbitkan (terkirim dan
+lunas) dalam satu masa, dikurangi pajak retur yang sudah disetujui.
+Hasilnya adalah rincian dokumen PPN keluaran dan PPN masukan beserta
+selisih kurang bayar atau lebih bayar. Halaman ini murni laporan: tidak
+ada penghitungan pajak baru di luar kolom pajak invoice yang sudah ada,
+dan tidak ada integrasi e-Faktur.
+
+Aset tetap: daftar aset dengan kategori, harga perolehan, nilai sisa,
+dan umur manfaat. Penyusutan garis lurus dihitung per bulan penuh dan
+dibukukan dari tombol Bukukan Penyusutan di tabel aset: jurnal beban
+penyusutan lawan akumulasi penyusutan dibuat dan diposting, lalu nilai
+buku aset turun. Bulan terakhir umur manfaat menyerap sisa nilai
+sehingga akumulasi berhenti tepat di harga perolehan dikurangi nilai
+sisa. Akun aset, akun akumulasi, dan akun beban dipilih per aset dari
+bagan akun.
+
+Produksi: bill of material (BOM) berisi resep satu produk jadi, yaitu
+bahan dan jumlahnya untuk satu kali produksi beserta hasil keluarannya,
+dan perkiraan biaya bahan dihitung dari harga beli komponen. Perintah
+produksi menyalin kebutuhan bahan dari BOM dengan skala sesuai jumlah
+yang diproduksi. Saat perintah diselesaikan, bahan dikeluarkan dari
+stok gudang dan produk jadi dimasukkan, keduanya tercatat sebagai
+mutasi produksi di kartu stok. Perintah yang sudah selesai atau
+dibatalkan terkunci dan tidak bisa diubah lagi.
+
+Perbaikan kecil yang ikut dalam lanjutan ini: urutan seeder di
+DatabaseSeeder ditukar sehingga pengguna admin dibuat sebelum
+RolePermissionSeeder memasangkan perannya. Sebelumnya admin hasil
+instalasi baru tidak mendapat peran apa pun dan semua halaman panel
+menolaknya dengan 403.
+
 ## Modul HR dan Payroll
 
 Menu HR di panel admin berisi Departemen, Jabatan, Karyawan, Absensi, Jenis

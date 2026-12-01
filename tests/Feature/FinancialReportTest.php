@@ -40,10 +40,13 @@ class FinancialReportTest extends TestCase
         $this->bebanGaji = Account::create(['code' => '5200', 'name' => 'Beban Gaji', 'type' => Account::TYPE_EXPENSE]);
     }
 
-    protected function buatJurnalDiposting(array $baris, string $tanggal = '2026-11-25'): JournalEntry
+    protected function buatJurnalDiposting(array $baris, ?string $tanggal = null): JournalEntry
     {
+        // Tanggal bawaan adalah hari ini: laporan diuji pada periode
+        // bulan berjalan, jadi jurnal contoh harus selalu jatuh di
+        // bulan yang sama dengan tanggal pengujian dijalankan.
         $jurnal = JournalEntry::create([
-            'date' => $tanggal,
+            'date' => $tanggal ?? today()->toDateString(),
             'description' => 'Jurnal uji laporan',
             'status' => JournalEntry::STATUS_DRAFT,
         ]);

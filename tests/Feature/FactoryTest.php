@@ -4,6 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\Account;
 use App\Models\ActivityLog;
+use App\Models\BillOfMaterial;
+use App\Models\BillOfMaterialItem;
+use App\Models\CashBankAccount;
+use App\Models\CashBankTransaction;
+use App\Models\FixedAsset;
+use App\Models\FixedAssetDepreciation;
 use App\Models\Attendance;
 use App\Models\Branch;
 use App\Models\CompanySetting;
@@ -24,6 +30,8 @@ use App\Models\LostReason;
 use App\Models\Payroll;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\ProductionOrder;
+use App\Models\ProductionOrderItem;
 use App\Models\PurchaseInvoice;
 use App\Models\PurchaseInvoiceItem;
 use App\Models\PurchaseOrder;
@@ -403,5 +411,69 @@ class FactoryTest extends TestCase
 
         $this->assertDatabaseHas('lost_reasons', ['id' => $reason->id, 'name' => $reason->name]);
         $this->assertTrue($reason->exists);
+    }
+
+    public function test_factory_cash_bank_account(): void
+    {
+        $rekening = CashBankAccount::factory()->create();
+
+        $this->assertDatabaseHas('cash_bank_accounts', ['id' => $rekening->id, 'name' => $rekening->name]);
+        $this->assertTrue($rekening->exists);
+    }
+
+    public function test_factory_cash_bank_transaction(): void
+    {
+        $transaksi = CashBankTransaction::factory()->create();
+
+        $this->assertDatabaseHas('cash_bank_transactions', ['id' => $transaksi->id, 'cash_bank_account_id' => $transaksi->cash_bank_account_id]);
+        $this->assertTrue($transaksi->exists);
+    }
+
+    public function test_factory_fixed_asset(): void
+    {
+        $aset = FixedAsset::factory()->create();
+
+        $this->assertDatabaseHas('fixed_assets', ['id' => $aset->id, 'code' => $aset->code]);
+        $this->assertTrue($aset->exists);
+    }
+
+    public function test_factory_fixed_asset_depreciation(): void
+    {
+        $penyusutan = FixedAssetDepreciation::factory()->create();
+
+        $this->assertDatabaseHas('fixed_asset_depreciations', ['id' => $penyusutan->id, 'fixed_asset_id' => $penyusutan->fixed_asset_id]);
+        $this->assertTrue($penyusutan->exists);
+    }
+
+    public function test_factory_bill_of_material(): void
+    {
+        $bom = BillOfMaterial::factory()->create();
+
+        $this->assertDatabaseHas('bill_of_materials', ['id' => $bom->id, 'product_id' => $bom->product_id]);
+        $this->assertTrue($bom->exists);
+    }
+
+    public function test_factory_bill_of_material_item(): void
+    {
+        $item = BillOfMaterialItem::factory()->create();
+
+        $this->assertDatabaseHas('bill_of_material_items', ['id' => $item->id, 'bill_of_material_id' => $item->bill_of_material_id]);
+        $this->assertTrue($item->exists);
+    }
+
+    public function test_factory_production_order(): void
+    {
+        $order = ProductionOrder::factory()->create();
+
+        $this->assertDatabaseHas('production_orders', ['id' => $order->id, 'number' => $order->number]);
+        $this->assertTrue($order->exists);
+    }
+
+    public function test_factory_production_order_item(): void
+    {
+        $item = ProductionOrderItem::factory()->create();
+
+        $this->assertDatabaseHas('production_order_items', ['id' => $item->id, 'production_order_id' => $item->production_order_id]);
+        $this->assertTrue($item->exists);
     }
 }
