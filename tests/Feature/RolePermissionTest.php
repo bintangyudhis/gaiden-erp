@@ -20,10 +20,23 @@ class RolePermissionTest extends TestCase
         $this->seed(RolePermissionSeeder::class);
     }
 
-    public function test_seeder_membuat_lima_peran_dan_empat_puluh_enam_izin(): void
+    public function test_seeder_membuat_lima_peran_dan_lima_puluh_sembilan_izin(): void
     {
         $this->assertSame(5, Role::count());
-        $this->assertSame(46, Permission::count());
+        $this->assertSame(59, Permission::count());
+    }
+
+    public function test_database_seeder_memberi_peran_super_admin_ke_admin(): void
+    {
+        // Urutan di DatabaseSeeder penting: pengguna admin harus sudah
+        // ada sebelum RolePermissionSeeder memasangkan perannya, kalau
+        // tidak admin masuk tanpa peran dan semua halaman menolaknya.
+        $this->seed();
+
+        $admin = User::where('email', 'admin@gaiden.local')->first();
+
+        $this->assertNotNull($admin);
+        $this->assertTrue($admin->hasRole('Super Admin'));
     }
 
     public function test_super_admin_lolos_semua_izin_lewat_gate_before(): void
