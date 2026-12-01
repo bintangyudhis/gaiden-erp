@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Filament\Resources\CashBankAccounts\Pages;
+
+use App\Filament\Resources\CashBankAccounts\CashBankAccountResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditCashBankAccount extends EditRecord
+{
+    protected static string $resource = CashBankAccountResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            DeleteAction::make(),
+        ];
+    }
+}
